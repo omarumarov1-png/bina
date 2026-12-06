@@ -1,0 +1,600 @@
+1|показатель объекта (не переводится)|object marker (untranslated)
+2|который; что|which, who, that
+3|Господь (Имя Всевышнего)|the LORD (the Name)
+4|к, в сторону|to, toward
+5|весь, всё, каждый|all, every
+6|на, над; о|on, over; about
+7|сын|son
+8|сказать|to say
+9|не, нет|not
+10|быть|to be
+11|что; потому что; когда|that; because; when
+12|делать|to do, make
+13|земля, страна|land, earth
+14|Бог|God
+15|день|day
+16|дать|to give
+17|Моисей (Моше)|Moses (Moshe)
+18|он; тот|he; that
+19|лицо; перед|face; before|פָּנִים
+20|прийти, войти|to come, enter
+21|Израиль|Israel
+22|человек, муж|man
+23|народ|people
+24|говорить|to speak
+25|отец|father
+26|один|one
+27|видеть|to see
+28|взять|to take
+29|рука|hand
+30|из, от|from
+31|год|year
+32|выйти|to go out
+33|этот|this
+34|два|two
+35|есть (кушать)|to eat
+36|если|if
+37|дом|house
+38|Египет (Мицраим)|Egypt
+39|идти|to go, walk
+40|до|until, as far as
+41|женщина, жена|woman, wife
+42|умереть|to die
+43|Аарон|Aaron
+44|с (вместе с)|with
+45|священник (коэн)|priest (kohen)
+46|брат|brother
+47|ты (м. р.)|you (m.)
+48|эти|these
+49|там|there
+50|слово; дело|word; thing
+51|или|or
+52|имя|name
+53|повелеть|to command
+54|с|with
+55|слышать, слушать|to hear, listen
+56|глаз|eye
+57|святость; святыня|holiness; holy thing
+58|фараон|Pharaoh
+59|шатёр|tent
+60|вот|behold
+61|Иаков (Яаков)|Jacob
+62|вода|water|מַיִם
+63|душа; человек|soul; person
+64|родить|to give birth, beget
+65|дочь|daughter
+66|подняться|to go up
+67|послать|to send
+68|сидеть; жить|to sit; dwell
+69|после; за|after; behind
+70|жертвенник|altar
+71|сто|hundred
+72|приблизиться; принести (жертву)|to come near; offer
+73|звать; читать|to call; read
+74|семь|seven
+75|семья, род|family, clan
+76|так|so, thus
+77|я|I|אֲנִי
+78|вернуться|to return
+79|раб, слуга|servant, slave
+80|эта, это|this (f.)
+81|также|also
+82|Иосиф (Йосеф)|Joseph
+83|знать|to know
+84|город|city
+85|поднять, нести|to lift, carry
+86|кровь|blood
+87|между|between|בֵּין
+88|назначенное время; праздник|appointed time; meeting
+89|положить, поставить|to put, set
+90|Авраам|Abraham
+91|гора|mountain
+92|хранить, соблюдать|to keep, guard
+93|всесожжение|burnt offering
+94|серебро; деньги|silver; money
+95|встать|to rise, stand up
+96|голова; глава|head
+97|золото|gold
+98|грех; очистительная жертва|sin; sin offering
+99|посох; колено (племя)|staff; tribe
+100|я|I
+101|пять|five
+102|плоть, мясо|flesh, meat
+103|под; вместо|under; instead of
+104|благословить|to bless
+105|живой; жизнь|living; life
+106|пересчитать; посетить|to count; visit
+107|середина|midst
+108|место|place
+109|что?|what?
+110|перейти|to pass, cross
+111|нет (не имеется)|there is not
+112|рот, уста|mouth
+113|тысяча|thousand
+114|найти|to find
+115|отправиться в путь|to set out, journey
+116|они|they
+117|поле|field
+118|баран|ram
+119|дорога, путь|way, road
+120|мелкий скот|flock, sheep
+121|три|three
+122|стать нечистым|to become impure
+123|служить; работать|to serve; work
+124|хлебное приношение; дар|grain offering; gift
+125|люди|men, people
+126|одежда|garment
+127|семя; потомство|seed; offspring
+128|пожалуйста|please
+129|община|congregation
+130|дерево|tree, wood
+131|масло|oil
+132|человек; Адам|man; Adam
+133|пустыня|wilderness
+134|огонь|fire
+135|стан, лагерь|camp
+136|скиния (Мишкан)|tabernacle (Mishkan)
+137|скот|livestock, animal
+138|не (запрет)|do not
+139|большой, великий|great, big|גָּדוֹל
+140|голос|voice, sound
+141|царь|king
+142|наследовать|to inherit, possess
+143|небо|heaven, sky
+144|поразить, ударить|to strike
+145|внутренность; среди|inside; midst
+146|сосуд, утварь|vessel, utensil
+147|четыре|four
+148|крупный скот|cattle
+149|Исаак (Ицхак)|Isaac
+150|земля, почва|ground, soil
+151|злой, плохой|evil, bad
+152|жить|to live
+153|ещё|still, again
+154|десять (-надцать)|ten (-teen)
+155|господин|lord, master
+156|бык|bull
+157|народ|nation
+158|войско|army, host
+159|левит|Levite
+160|камень|stone
+161|спуститься|to go down
+162|море; запад|sea; west
+163|ягнёнок|lamb
+164|месяц; новомесячье|month; new moon
+165|расположиться станом|to encamp
+166|хлеб|bread
+167|теперь|now
+168|стоять|to stand
+169|суд; закон|judgment; law
+170|служение, работа|service, work
+171|союз, завет|covenant
+172|Исав (Эсав)|Esau
+173|утро|morning
+174|бояться|to fear
+175|кожа|skin
+176|хороший|good
+177|искупить|to atone
+178|ради, чтобы|for the sake of, so that
+179|жертва, приношение|offering
+180|вечер|evening
+181|очень|very
+182|освятить|to sanctify
+183|вход|entrance
+184|удел, наследие|inheritance
+185|вечность; навеки|eternity; forever
+186|первенец|firstborn
+187|двадцать|twenty
+188|локоть (мера)|cubit
+189|шесть|six
+190|вокруг|around
+191|пятьдесят|fifty
+192|согрешить|to sin
+193|жертва|sacrifice
+194|вождь, князь|chieftain, prince
+195|поклясться|to swear
+196|чистый|pure, clean
+197|отрезать; заключить (союз)|to cut; make (a covenant)
+198|тридцать|thirty
+199|пришелец|stranger, sojourner
+200|сердце|heart
+201|язва, поражение|plague, mark
+202|умножиться|to multiply
+203|нечистый|impure
+204|работа|work, labor
+205|тук, жир|fat
+206|дело, изделие|deed, work
+207|Ханаан (Кнаан)|Canaan
+208|мочь|to be able
+209|ночь|night
+210|мать|mother
+211|многий, большой|many, much
+212|снаружи|outside
+213|шекель|shekel
+214|заповедь|commandment
+215|огнепалимая жертва|fire offering
+216|второй|second
+217|чтобы не|lest
+218|лечь|to lie down
+219|сорок|forty
+220|поколение|generation
+221|вверх, над|above, upward
+222|нога|foot
+223|Аврам|Abram
+224|упасть|to fall
+225|добавить; снова|to add; again
+226|ладонь; чаша|palm; pan
+227|наполнить(ся)|to fill
+228|седьмой|seventh
+229|начальник|chief, officer
+230|мужского пола|male
+231|египтянин|Egyptian
+232|коза|goat
+233|ворота|gate
+234|устав|statute
+235|Тора, учение, закон|Torah, teaching, law
+236|кто?|who?
+237|сказать, сообщить|to tell
+238|первый|first
+239|свернуть; удалить|to turn aside; remove
+240|сердце|heart
+241|Лаван|Laban
+242|подножие (гнездо)|base, socket
+243|Валаам (Билам)|Balaam
+244|коснуться|to touch
+245|старый; старейшина|old; elder
+246|очиститься|to be clean
+247|мирная жертва|peace offering
+248|другой|other
+249|граница, предел|border, territory
+250|враг|enemy
+251|ближний|neighbor, fellow
+252|Иордан (Ярден)|Jordan
+253|бык, вол|ox
+254|нос; гнев|nose; anger
+255|стадо, скот|livestock
+256|облако|cloud
+257|козёл|he-goat
+258|десять|ten
+259|собрать|to gather
+260|пить|to drink
+261|простереть; склонить|to stretch out; turn
+262|брус (стены скинии)|board
+263|Бог|God
+264|Иуда (Иегуда)|Judah
+265|медь|bronze, copper
+266|ответить|to answer
+267|столб|pillar
+268|сестра|sister
+269|непорочный, без порока|unblemished, whole
+270|быть высоким; возносить|to be high; lift
+271|покрыть|to cover
+272|омыть|to wash
+273|Моав|Moab
+274|заколоть|to slaughter
+275|закон, установление|statute; portion
+276|суббота (Шаббат)|Sabbath
+277|закончить|to finish
+278|число|number
+279|вот|behold
+280|поклониться|to bow down
+281|подойти|to approach
+282|курение, благовоние|incense
+283|покрывало, полотнище|curtain
+284|тонкая мука|fine flour
+285|Рахиль (Рахель)|Rachel
+286|вождь, старейшина|chief
+287|приношение (трума)|offering, contribution
+288|воскурить|to burn (as offering)
+289|только; но|only; but
+290|запах, благоухание|aroma
+291|плод|fruit
+292|убить|to kill
+293|вина, беззаконие|iniquity
+294|семьдесят|seventy
+295|помнить|to remember
+296|так|thus
+297|кольцо|ring
+298|стирать|to wash (clothes)
+299|ковчег|ark|אָרוֹן
+300|Елеазар (Эльазар)|Eleazar
+301|строить|to build
+302|проклинать|to curse
+303|осквернить; начать|to profane; begin
+304|Ной (Ноах)|Noah
+305|нагота|nakedness
+306|осёл|donkey
+307|принести жертву|to sacrifice
+308|возлияние|drink offering
+309|только|only
+310|аморей|Amorite
+311|смешать|to mix
+312|любить|to love
+313|двор; селение|court; village
+314|голубая шерсть (тхелет)|blue (tekhelet)
+315|Валак (Балак)|Balak
+316|знак|sign
+317|раз|time (occurrence)
+318|избрать|to choose
+319|приятный (о благоухании)|pleasing
+320|встретить; случиться|to meet; happen
+321|ангел, посланник|angel, messenger
+322|владение|possession
+323|маца|matzah
+324|продать|to sell
+325|стража; обязанность|charge, duty
+326|Рувим (Реувен)|Reuben
+327|дух; ветер|spirit; wind
+328|меч|sword
+329|быть хорошо|to be good, go well
+330|сжечь|to burn
+331|сон (сновидение)|dream
+332|писать|to write
+333|жить пришельцем|to sojourn
+334|война|war
+335|Сарра|Sarah
+336|обитать|to dwell
+337|время|time
+338|повернуться|to turn
+339|Манассия (Менаше)|Manasseh
+340|святой|holy
+341|птица, птицы|birds, fowl
+342|похоронить|to bury
+343|алый, червлёный|scarlet
+344|выкупить, избавить|to redeem
+345|погибнуть|to perish
+346|червлёная нить|scarlet (thread)
+347|свидетельство (откровение)|testimony
+348|постоянно|continually
+349|губить|to destroy
+350|юноша|youth, lad
+351|ненавидеть|to hate
+352|поток, долина|stream, wadi
+353|собрание|assembly
+354|обет|vow
+355|виссон (тонкий лён)|fine linen
+356|успокоиться; положить|to rest; set down
+357|разгореться (о гневе)|to burn (anger)
+358|открыть|to uncover
+359|вина; повинная жертва|guilt offering
+360|Лия (Лея)|Leah
+361|остаться|to remain
+362|скрижаль, доска|tablet
+363|десятая часть (эйфы)|tenth (of an ephah)
+364|край, конец|end, edge
+365|язык; край|language; edge, lip
+366|Лот|Lot
+367|бежать|to flee
+368|быть сильным; укрепить|to be strong; harden
+369|ухо|ear
+370|Левий (Леви)|Levi
+371|истребить|to destroy
+372|колено (племя); жезл|tribe; rod
+373|третий|third
+374|ребёнок|child
+375|хананей|Canaanite
+376|служанка|maidservant
+377|думать; считать|to think; reckon
+378|полный|full
+379|Вениамин (Биньямин)|Benjamin
+380|Нил, река|the Nile
+381|течь|to flow
+382|половина|half
+383|Синай|Sinai
+384|эфод|ephod
+385|вид, род|kind, species
+386|вид, внешность|appearance
+387|чтобы не; кроме|not; except
+388|благословение|blessing
+389|есть (имеется)|there is
+390|Ревекка (Ривка)|Rebekah
+391|проказа (цараат)|skin affliction (tzaraat)
+392|родословие, история|generations, history
+393|оставить|to leave, forsake
+394|пасти|to shepherd
+395|остаться|to remain
+396|колодец|well
+397|плакать|to weep
+398|спросить, просить|to ask
+399|помазать|to anoint
+400|поить|to give drink
+401|восток; древность|east; antiquity
+402|ковчег (Ноя)|ark (of Noah)
+403|длина|length
+404|верблюд|camel
+405|мы|we
+406|стоять; поставить|to stand; set up
+407|немного|a little
+408|ночевать; роптать|to lodge; grumble
+409|как|like, as
+410|ягнёнок, козлёнок|lamb, kid
+411|Гад|Gad
+412|дети|little children
+413|возместить; завершить|to repay; complete
+414|убить|to murder
+415|возношение|wave offering
+416|одеться|to put on, wear
+417|милость|favor, grace
+418|голод|famine
+419|правая сторона; юг|right hand; south
+420|Дан|Dan
+421|смирять, угнетать|to afflict
+422|судить|to judge
+423|рабыня|maidservant
+424|служить|to minister
+425|стебель; ветвь|reed; branch
+426|мерзость|abomination|תּוֹעֵבָה
+427|Иисус Навин (Иеошуа)|Joshua
+428|пурпур (багряница)|purple
+429|акация|acacia
+430|сторона, край|side, corner
+431|светильник (менора)|lampstand (menorah)
+432|оценка|valuation
+433|малый, младший|small, young
+434|вино|wine
+435|мир, благополучие|peace, well-being
+436|смерть|death
+437|Ефрем (Эфраим)|Ephraim
+438|гореть; истребить|to burn; remove
+439|помазание|anointing
+440|обложить (золотом)|to overlay
+441|крышка ковчега (капорет)|ark cover (kaporet)
+442|купить, приобрести|to buy, acquire
+443|ширина|width
+444|открыть; вырезать|to open; engrave
+445|пища|food
+446|преследовать|to pursue
+447|считать; рассказать|to count; tell
+448|белый|white
+449|спасти|to rescue
+450|свидетель|witness
+451|другой берег|other side
+452|праздник|festival
+453|получить в удел|to inherit
+454|наперсник (хошен)|breastpiece
+455|кость; самая суть|bone; very (same)
+456|Вефиль (Бейт-Эль)|Bethel
+457|юг (Негев)|south (Negev)
+458|владелец; муж|owner; husband
+459|Авимелех|Abimelech
+460|девушка|girl, maiden
+461|Симеон (Шимон)|Simeon
+462|слава|glory
+463|выкупить|to redeem
+464|потрясать (возносить)|to wave
+465|завеса (парохет)|curtain (parokhet)
+466|сеять|to sow
+467|прах, пыль|dust
+468|зачать|to conceive
+469|шестьдесят|sixty
+470|Содом (Сдом)|Sodom
+471|тяжёлый|heavy
+472|солнце|sun
+473|сделать зло|to do evil
+474|бедро; бок|thigh; side
+475|Эдом|Edom
+476|возложить (руку); опереться|to lay (a hand); lean
+477|догнать; достать|to overtake; reach
+478|правый|right (side)
+479|падаль|carcass
+480|отделить|to separate
+481|также, даже|also, even
+482|ради|for the sake of|עֲבוּר
+483|изгнать|to drive out
+484|восемь|eight
+485|искать; вопрошать|to seek; inquire
+486|еврей|Hebrew
+487|обрезать|to circumcise
+488|почитать; отягчить|to honor; make heavy
+489|Беэр-Шева|Beersheba
+490|бросить|to throw
+491|Галаад (Гилад)|Gilead
+492|Песах|Passover (Pesach)
+493|юбилей (йовель)|jubilee
+494|завеса (у входа)|screen
+495|распространиться|to spread
+496|женского пола|female
+497|ребро; бок|rib; side
+498|тогда|then
+499|девять|nine
+500|пролить|to pour out
+501|верить|to believe, trust
+502|молоко|milk
+503|сломать|to break
+504|милость, верность (хесед)|lovingkindness (chesed)
+505|рог|horn
+506|украсть|to steal
+507|Корей (Корах)|Korah
+508|урожай|produce, harvest
+509|кропить, брызгать|to sprinkle
+510|край, конец|end
+511|стол|table
+512|кручёный (о нити)|twisted (thread)
+513|кропить|to sprinkle
+514|закрыть; изолировать|to shut; isolate
+515|рубашка, хитон|tunic
+516|перевернуть; превратиться|to turn; overturn
+517|за, ради|for, on behalf of
+518|виноградник|vineyard
+519|жилище|dwelling
+520|Сеир|Seir
+521|Неффалим (Нафтали)|Naphtali
+522|Асир (Ашер)|Asher
+523|блудить|to stray, prostitute
+524|связать|to bind
+525|мёд|honey
+526|сильный|strong
+527|священное собрание|holy convocation
+528|простить|to forgive
+529|нечистота|impurity
+530|Сигон (Сихон)|Sihon
+531|плодиться|to be fruitful
+532|херувим (крув)|cherub
+533|кричать, вопить|to cry out
+534|одежда|garment, cloak
+535|хеттей|Hittite
+536|близкий|near
+537|лить|to pour, cast
+538|тесть; породниться|father-in-law; intermarry
+539|напротив|opposite, in front of
+540|нечистота (нида)|impurity (niddah)
+541|Васан (Башан)|Bashan
+542|равнина|plains (Arabah)
+543|начало; первина|beginning; first part
+544|покоиться, прекратить|to rest, cease
+545|река|river
+546|обходить, окружать|to go around
+547|положить|to put, set
+548|книга|book
+549|птица|bird
+550|расти; возвеличиться|to grow; be great
+551|Сихем (Шхем)|Shechem
+552|ослица|she-donkey
+553|расставить, разложить|to arrange
+554|может быть|perhaps
+555|Мадиам (Мидьян)|Midian
+556|волосы|hair
+557|Иссахар|Issachar
+558|Завулон (Звулун)|Zebulun
+559|воевать|to fight
+560|палец|finger
+561|кадильница|firepan, censer
+562|шест, засов|bar
+563|ещё не; прежде|not yet; before
+564|напротив, перед|opposite, before
+565|со мной|with me
+566|Каин; кенеи|Cain; Kenites
+567|праведный|righteous
+568|проклинать; быть лёгким|to curse; be light
+569|Сара (Сарай)|Sarai
+570|вместе|together|יַחְדָּו
+571|талант (мера); округа|talent; plain
+572|десятина|tithe
+573|Господь (Адонай)|Lord (Adonai)
+574|Измаил (Ишмаэль)|Ishmael
+575|спешить|to hurry
+576|печь (хлеб)|to bake
+577|вес|weight
+578|забыть|to forget
+579|видеть сон|to dream
+580|завтра|tomorrow
+581|учить; стрелять|to teach; shoot
+582|корова|cow
+583|сила; войско; богатство|strength; army; wealth
+584|вдова|widow
+585|мудрый|wise
+586|грех|sin
+587|утвердить, приготовить|to establish, prepare
+588|град|hail
+589|блюдо|dish
+590|светильник|lamp
+591|чаша (для кропления)|bowl
+592|служить священником|to serve as priest
+593|назорейство; венец|Nazirite vow; crown|נֵזֶר
+594|почка|kidney
+595|чужой, посторонний|stranger, foreign|זָר
+596|учить(ся)|to learn, teach
+597|пятый|fifth
+598|покрышка|covering
+599|Нахор|Nahor
+600|север|north

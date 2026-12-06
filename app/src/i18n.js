@@ -1,0 +1,30 @@
+import { getState } from "./store";
+const T = {
+  ru: { home: "Главная", read: "Чтение", review: "Повторение", settings: "Настройки", know: "вы понимаете", ofQuran: "слов Торы", continue: "Продолжить", lesson: "Урок", start: "Начать",
+    words: "слов", due: "к повторению", streak: "дней подряд", path: "Путь", newWord: "Новое слово", meets: "встречается в Торе", times: "раз", inAyah: "В стихе", next: "Дальше",
+    correct: "Верно!", wrong: "Правильно:", choose: "Выберите значение", chooseAr: "Выберите слово", listen: "Послушайте и выберите", match: "Соедините пары", inContext: "Что значит выделенное слово?",
+    done: "Урок пройден!", plus: "Тора, которую вы понимаете", backHome: "На главную", nothingDue: "Сейчас повторять нечего — загляните позже или пройдите новый урок.",
+    books: "Пятикнижие", chapters: "Главы", parashot: "Недельные главы", understood: "понятно", tapWord: "Нажмите на слово, чтобы увидеть значение", appMeaning: "значение — перевод приложения", trSrc: "Синодальный перевод",
+    language: "Язык", translit: "Транслитерация", textSize: "Размер текста на иврите", reset: "Сбросить прогресс", resetSure: "Нажмите ещё раз, чтобы стереть весь прогресс", about: "О данных",
+    sources: "Текст Торы (Ленинградский кодекс), разбор и пословные значения: STEPBible TAHOT (CC BY). Перевод стихов: Синодальный (рус.), JPS 1917 (англ.). Недельные главы: Sefaria. Русские значения слов — перевод приложения. Слова озвучены синтезом речи; Имя Всевышнего читается «Адонай».",
+    learned: "изучено", xp: "XP", locked: "Сначала пройдите предыдущие уроки", learnThis: "Это слово есть в уроке", inSurahs: "Это слово в разных главах", verses: "стихов", part: "Часть", wordsRange: "слова",
+    keys: "Ключи к словам", keyExamples: "Примеры из разных глав", theme: "Тема", themeAuto: "Авто", themeLight: "Светлая", themeDark: "Ночная", silent: "Тихий режим", silentHint: "ничего не звучит само; упражнений на слух нет",
+    silentOn: "Тихий режим включён", silentOff: "Звук включён", listenEx: "Упражнения на слух", on: "Вкл", off: "Выкл", night: "Ночная тема",
+    keysHint: "Приставки и окончания, которые есть почти в каждом стихе: «и», «в», «его», «их»…", prefix: "Приставка", suffix: "Окончание", whatPart: "Что значит выделенная часть слова?",
+    wordVoice: "Слово целиком — голосом устройства", headword: "Словарная форма", chapter: "Глава", parasha: "Недельная глава", open: "Открыть" },
+  en: { home: "Home", read: "Read", review: "Review", settings: "Settings", know: "you understand", ofQuran: "of Torah words", continue: "Continue", lesson: "Lesson", start: "Start",
+    words: "words", due: "due", streak: "day streak", path: "Path", newWord: "New word", meets: "appears in the Torah", times: "times", inAyah: "In the verse", next: "Next",
+    correct: "Correct!", wrong: "Answer:", choose: "Choose the meaning", chooseAr: "Choose the word", listen: "Listen and choose", match: "Match the pairs", inContext: "What does the highlighted word mean?",
+    done: "Lesson complete!", plus: "of the Torah you understand", backHome: "Home", nothingDue: "Nothing to review right now — come back later or take a new lesson.",
+    books: "The Five Books", chapters: "Chapters", parashot: "Weekly portions", understood: "understood", tapWord: "Tap a word to see its meaning", appMeaning: "meaning", trSrc: "Translation: JPS 1917",
+    language: "Language", translit: "Transliteration", textSize: "Hebrew text size", reset: "Reset progress", resetSure: "Tap again to erase all progress", about: "About the data",
+    sources: "Torah text (Leningrad Codex), parsing and word glosses: STEPBible TAHOT (CC BY). Verse translations: Russian Synodal, JPS 1917. Weekly portions: Sefaria. Words are voiced by speech synthesis; the Name is read “Adonai”.",
+    learned: "learned", xp: "XP", locked: "Finish the previous lessons first", learnThis: "This word is in lesson", inSurahs: "This word across the chapters", verses: "verses", part: "Part", wordsRange: "words",
+    keys: "Keys to words", keyExamples: "Examples from different chapters", theme: "Theme", themeAuto: "Auto", themeLight: "Light", themeDark: "Night", silent: "Silent mode", silentHint: "nothing plays by itself; no listening exercises",
+    silentOn: "Silent mode on", silentOff: "Sound on", listenEx: "Listening exercises", on: "On", off: "Off", night: "Night theme",
+    keysHint: "Prefixes and endings found in almost every verse: “and”, “in”, “his”, “their”…", prefix: "Prefix", suffix: "Ending", whatPart: "What does the highlighted part mean?",
+    wordVoice: "Whole word — device voice", headword: "Dictionary form", chapter: "Chapter", parasha: "Weekly portion", open: "Open" },
+};
+export const t = (k) => (T[getState().settings.lang] || T.ru)[k] || k;
+export const meaning = (lemma) => (getState().settings.lang === "en" ? lemma.en : lemma.ru);
+export const ayahTr = (a) => (getState().settings.lang === "en" ? a.en : a.ru);
