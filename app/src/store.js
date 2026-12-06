@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 const KEY = "bina-v1";
 const DAY = 86400000;
-const blank = () => ({ known: {}, lessonsDone: {}, keysDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, theme: "light", silent: false, listenEx: true } });
+const blank = () => ({ known: {}, lessonsDone: {}, keysDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, theme: "light", silent: false, listenEx: true, view: "text", showTr: true, gloss: true } });
 let state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return blank(); } })();
 state.settings = { ...blank().settings, ...(state.settings || {}) };
 if (!state.settings.themeSet) state.settings = { ...state.settings, theme: "light" };   // white page is the default

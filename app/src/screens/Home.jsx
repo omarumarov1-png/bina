@@ -1,7 +1,8 @@
 import Ring from "../components/Ring";
 import Heb from "../components/Heb";
 import { Rosette, Star8, toAr, Divider } from "../components/Ornaments";
-import { lessonCount, lessonWords } from "../data";
+import { lessonCount, lessonWords, refLabel } from "../data";
+import Ayah from "../components/Ayah";
 import { coverage, dueIds, setSetting, streak, useStore } from "../store";
 import { meaning, t } from "../i18n";
 export default function Home({ data, go }) {
@@ -29,6 +30,14 @@ export default function Home({ data, go }) {
           {due > 0 && <button className="btn alt" onClick={() => go("review")}>{t("review")} · {due}</button>}
         </div>
       </section>
+      {(() => { // verse of the day: a short verse, the same for everyone on a given date
+        const keys = Object.keys(data.examples).filter((k) => { const n = data.examples[k].w.length; return n >= 5 && n <= 11; }).sort();
+        const day = Math.floor(Date.now() / 86400000); const k = keys[(day * 7919) % keys.length]; if (!k) return null;
+        const [ch, vs] = k.split(":");
+        return <><Divider /><h2 className="sec">{t("verseDay")}</h2>
+          <div className="vday"><Ayah k={k} ayah={data.examples[k]} lemmasById={data.byId} label={refLabel(data.books, k, st.settings.lang)} size={1.45} />
+            <button className="btn ghost vday-go" onClick={() => go(`read/${ch}/${vs}`)}>{t("openChapter")} →</button></div></>;
+      })()}
       <Divider /><h2 className="sec">{t("keys")}</h2>
       <p className="hint">{t("keysHint")}</p>
       <div className="keys-row">{data.affixes.lessons.map((ids, i) => { const done = (st.keysDone || {})[i];

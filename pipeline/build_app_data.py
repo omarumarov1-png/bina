@@ -42,6 +42,8 @@ def translit(tr, main):
     for i,x in enumerate(segs):
         x=x.strip('-')
         if not x: continue
+        if i>0 and segs[i-1].strip('-') in ('va','vai','va.') and t.endswith('va-') :
+            t=t[:-1]; x=re.sub(r'^[iy]\.?','y',x)        # vav-consecutive: va + yyómer -> vayómer
         t+=tl_seg(x)+('-' if i<m else '')   # hyphen only after prefixes; suffixes attach
     return t.strip('-')
 AFFX={'H9001':'vay','H9002':'ve','H9009':'ha','H9003':'be','H9005':'le','H9006':'mi','H9004':'ke','H9008':'hq','H9011':'dir',
@@ -62,8 +64,26 @@ for i,w in enumerate(W):
     if yhwh:
         segs_tr=[x for x in w['tr'].split('/') if x]; pre='-'.join(tl_seg(x) for x in segs_tr[:-1]); tr=(pre+'-' if pre else '')+'adonái'
         en=en.replace('Yahweh','the LORD')
+    if w.get('par'): v['p']=w['par']
     v['w'].append([''.join(w['segs']), tr, en, rank.get(base(w['lem']),0), ','.join(dict.fromkeys(affs)), w['segs'], [AFFX.get(x,'') for x in w['strongs']]])
+def syn_get(b,c,v):
+    try: return syn[b-1]['chapters'][c-1][v-1]
+    except IndexError: return ''
+def syn_ru(b,ec,ev,hc,hv):
+    # Synodal versification differs from the KJV-style English refs TAHOT gives in a few places
+    if b==4 and (hc,hv)==(25,19): return 'После сего поражения'
+    if b==4 and (hc,hv)==(26,1): return syn_get(4,26,1).replace('После сего поражения сказал','Сказал',1)
+    if b==4 and ec==12 and ev==16: return syn_get(4,13,1)
+    if b==4 and ec==13: return syn_get(4,13,ev+1)
+    if b==4 and ec==29 and ev==40: return syn_get(4,30,1)
+    if b==4 and ec==30: return syn_get(4,30,ev+1)
+    if b==3 and ec==14 and ev in (55,56,57):
+        a,bb=syn_get(3,14,55).split(' и об опухоли',1)
+        return {55:a.rstrip(', '),56:'и об опухоли'+bb,57:syn_get(3,14,56)}[ev]
+    return syn_get(b,ec,ev)
 def jps_en(b,c,a):
+    if b==4 and (c,a)==(25,19): return 'And it came to pass after the plague,'
+    if b==4 and (c,a)==(26,1): return jps['Numbers.26'][0].replace('And it came to pass after the plague, that the','The',1)
     ch=jps.get(f"{BOOKS[b-1][0]}.{c}",[])
     # Decalogue: JPS joins 4 short commandments into one verse (Ex 20:13 / Deut 5:17); TAHOT keeps them apart
     for (bb,cc,first) in ((2,20,13),(5,5,17)):
@@ -77,11 +97,10 @@ def jps_en(b,c,a):
 strip=lambda h: re.sub(r'<[^>]+>','',h).strip()
 for k,v in verses.items():
     b,ec,ev=v['eng']
-    try: v['ru']=syn[b-1]['chapters'][ec-1][ev-1]
-    except IndexError: v['ru']=''
+    v['ru']=syn_ru(b,ec,ev,v['hc'],v['a'])
     v['en']=jps_en(b,v['hc'],v['a'])
 miss=[k for k,v in verses.items() if not v['ru'] or not v['en']]; print('verses',len(verses),'missing tr',len(miss),miss[:5])
-pack=lambda v,full=False: {'a':v['a'],'w':[x[:5] if not full else x[:5] for x in v['w']],'ru':v['ru'],'en':v['en']}
+pack=lambda v,full=False: {'a':v['a'],'w':[x[:5] for x in v['w']],'ru':v['ru'],'en':v['en'],**({'p':v['p']} if v.get('p') else {})}
 # chapter files
 bych=collections.defaultdict(list)
 for k,v in verses.items(): bych[v['s']].append(v)

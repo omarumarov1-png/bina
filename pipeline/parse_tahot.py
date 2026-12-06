@@ -11,7 +11,9 @@ for line in open('raw/tahot_torah.txt',encoding='utf-8'):
     c=line.rstrip('\n').split('\t')
     heb, tr, en, ds, gram, exp = c[1], c[2], c[3], c[4], c[5], c[11] if len(c)>11 else ''
     b=BK[m.group(1)]; ec,ev=int(m.group(2)),int(m.group(3)); hc,hv=(int(m.group(4)),int(m.group(5))) if m.group(4) else (ec,ev)
-    segs=[re.sub(r'\s+[ספ]$','',clean(s).replace('\\','')).strip() for s in heb.split('/')]; strongs=[re.sub(r'\\.*$','',s) for s in ds.split('/')]   # drop "\H9014" punctuation tags
+    rawsegs=[clean(s).replace('\\','') for s in heb.split('/')]
+    par=next((m.group(1) for m in [re.search(r'\s+([ספ])\s*$',rawsegs[-1])] if m),'')
+    segs=[re.sub(r'\s+[ספ]\s*$','',x).strip() for x in rawsegs]; strongs=[re.sub(r'\\.*$','',s) for s in ds.split('/')]   # drop "\H9014" punctuation tags
     main=next((i for i,s in enumerate(strongs) if s.startswith('{')), None)
     lem=re.match(r'\{([^}]+)\}',strongs[main]).group(1) if main is not None else None
     strongs=[x.strip('{}') for x in strongs]
@@ -21,7 +23,7 @@ for line in open('raw/tahot_torah.txt',encoding='utf-8'):
         if mm:
             g=mm.group(2).lstrip(': ').split('»')[0].split(':')[0].strip()
             lemmas[lem]={'heb':clean(mm.group(1)),'gloss':g}
-    words.append({'b':b,'ec':ec,'ev':ev,'hc':hc,'hv':hv,'segs':segs,'strongs':strongs,'main':main,'lem':lem,'tr':tr,'en':en.replace('/',' ').strip(),'gram':gram})
+    words.append({'b':b,'ec':ec,'ev':ev,'hc':hc,'hv':hv,'segs':segs,'strongs':strongs,'main':main,'lem':lem,'tr':tr,'en':en.replace('/',' ').strip(),'gram':gram,'par':par})
 json.dump({'words':words,'lemmas':lemmas},open('tahot_parsed.json','w'),ensure_ascii=False)
 freq=collections.Counter(w['lem'] for w in words if w['lem'])
 tot=len(words); print('words',tot,'with lemma',sum(freq.values()),'lemmas',len(freq))

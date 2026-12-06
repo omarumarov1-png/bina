@@ -11,7 +11,7 @@ const T = {
     keys: "Ключи к словам", keyExamples: "Примеры из разных глав", theme: "Тема", themeAuto: "Авто", themeLight: "Светлая", themeDark: "Ночная", silent: "Тихий режим", silentHint: "ничего не звучит само; упражнений на слух нет",
     silentOn: "Тихий режим включён", silentOff: "Звук включён", listenEx: "Упражнения на слух", on: "Вкл", off: "Выкл", night: "Ночная тема",
     keysHint: "Приставки и окончания, которые есть почти в каждом стихе: «и», «в», «его», «их»…", prefix: "Приставка", suffix: "Окончание", whatPart: "Что значит выделенная часть слова?",
-    wordVoice: "Слово целиком — голосом устройства", headword: "Словарная форма", chapter: "Глава", parasha: "Недельная глава", open: "Открыть" },
+    wordVoice: "Слово целиком — голосом устройства", headword: "Словарная форма", chapter: "Глава", parasha: "Недельная глава", open: "Открыть", viewText: "Текст", viewWords: "Пословно", trShow: "Перевод", glossShow: "Подстрочник", verseDay: "Стих дня", openChapter: "Открыть главу", fromStart: "С начала главы", petucha: "открытый абзац", setuma: "закрытый абзац" },
   en: { home: "Home", read: "Read", review: "Review", settings: "Settings", know: "you understand", ofQuran: "of Torah words", continue: "Continue", lesson: "Lesson", start: "Start",
     words: "words", due: "due", streak: "day streak", path: "Path", newWord: "New word", meets: "appears in the Torah", times: "times", inAyah: "In the verse", next: "Next",
     correct: "Correct!", wrong: "Answer:", choose: "Choose the meaning", chooseAr: "Choose the word", listen: "Listen and choose", match: "Match the pairs", inContext: "What does the highlighted word mean?",
@@ -23,8 +23,19 @@ const T = {
     keys: "Keys to words", keyExamples: "Examples from different chapters", theme: "Theme", themeAuto: "Auto", themeLight: "Light", themeDark: "Night", silent: "Silent mode", silentHint: "nothing plays by itself; no listening exercises",
     silentOn: "Silent mode on", silentOff: "Sound on", listenEx: "Listening exercises", on: "On", off: "Off", night: "Night theme",
     keysHint: "Prefixes and endings found in almost every verse: “and”, “in”, “his”, “their”…", prefix: "Prefix", suffix: "Ending", whatPart: "What does the highlighted part mean?",
-    wordVoice: "Whole word — device voice", headword: "Dictionary form", chapter: "Chapter", parasha: "Weekly portion", open: "Open" },
+    wordVoice: "Whole word — device voice", headword: "Dictionary form", chapter: "Chapter", parasha: "Weekly portion", open: "Open", viewText: "Text", viewWords: "Word by word", trShow: "Translation", glossShow: "Interlinear", verseDay: "Verse of the day", openChapter: "Open chapter", fromStart: "From the start", petucha: "open paragraph", setuma: "closed paragraph" },
 };
 export const t = (k) => (T[getState().settings.lang] || T.ru)[k] || k;
 export const meaning = (lemma) => (getState().settings.lang === "en" ? lemma.en : lemma.ru);
 export const ayahTr = (a) => (getState().settings.lang === "en" ? a.en : a.ru);
+// short word-level gloss for interlinear lines: app meaning of the lemma (RU) or the STEPBible gloss (EN / rare words)
+export function cleanGloss(s) {
+  return (s || "").replace(/<obj\.>/g, "").replace(/[<>[\]{}]/g, "").replace(/\s+/g, " ").replace(/¿/g, "?").trim();
+}
+export function wordGloss(w, lemmasById) {
+  const l = w[3] && lemmasById[w[3]];
+  if (getState().settings.lang !== "en" && l) return l.id === 1 ? "→" : l.ru.split(/[;(]/)[0].split(",")[0].trim();
+  return cleanGloss(w[2]) || "→";
+}
+// true when the interlinear gloss falls back to English for a Russian reader (rare words outside the 600)
+export const glossIsFallback = (w, lemmasById) => getState().settings.lang !== "en" && !(w[3] && lemmasById[w[3]]);
