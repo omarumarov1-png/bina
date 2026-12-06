@@ -4,7 +4,7 @@ import Ayah from "../components/Ayah";
 import ChapterText from "../components/ChapterText";
 import { SurahBanner, Star8, toHeb, Divider } from "../components/Ornaments";
 import { loadChapter, loadChapterStats } from "../data";
-import { setSetting, useStore } from "../store";
+import { setLastRead, setSetting, useStore } from "../store";
 import { t } from "../i18n";
 const pct = (stat, known) => { let n = 0; for (const id in stat.c) if (known[id]) n += stat.c[id]; return n / stat.t; };
 
@@ -41,6 +41,13 @@ export function Surah({ data, s, v, go }) {
   const [d, setD] = useState(null); const st = useStore();
   const { books, chapters, parashot } = data.books; const c = chapters[s - 1]; const b = books[c.b - 1]; const en = st.settings.lang === "en";
   useEffect(() => { setD(null); loadChapter(s).then(setD); }, [s]);
+  useEffect(() => {   // remember the verse at the top of the screen for "continue reading"
+    if (!d) return; setLastRead(s, v || 1);
+    let tm = null; const f = () => { clearTimeout(tm); tm = setTimeout(() => {
+      const els = [...document.querySelectorAll("[id^=ay-]")]; const top = els.find((e) => e.getBoundingClientRect().bottom > 90);
+      if (top) setLastRead(s, +top.id.slice(3)); }, 400); };
+    addEventListener("scroll", f, { passive: true }); return () => { removeEventListener("scroll", f); clearTimeout(tm); };
+  }, [d, s]);
   useEffect(() => { if (!d) return; if (v > 1 || (v === 1 && s > 1)) { const el = document.getElementById(`ay-${v}`); el && el.scrollIntoView({ block: "center" }); } else window.scrollTo(0, 0); }, [d, v]);
   if (!d) return <div className="page center"><div className="spinner" /></div>;
   let tot = 0, kn = 0; d.v.forEach((x) => x.w.forEach((w) => { tot++; if (w[3] && st.known[w[3]]) kn++; }));

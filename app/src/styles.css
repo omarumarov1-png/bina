@@ -231,3 +231,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .vday .ayah { margin-top: 0; } .vday-go { width: 100%; margin-top: 2px; }
 .spinner { border: 0; width: 46px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l8.2 14.2H3.8zM12 21.5L3.8 7.3h16.4z' fill='none' stroke='%23B08A3E' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: spinslow 2.4s linear infinite; }
 .gl.fb { color: var(--muted); font-weight: 400; font-style: italic; }
+.resume { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); text-align: left; }
+.resume-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); flex: none; }
+.resume-t { display: grid; flex: 1; min-width: 0; line-height: 1.25; } .resume-t small { color: var(--muted); font-size: 12.5px; }
+
+.transfer { gap: 10px; } .code { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--paper); color: var(--ink); resize: vertical; word-break: break-all; } .transfer-msg { margin: 0; color: var(--acc); font-weight: 600; }

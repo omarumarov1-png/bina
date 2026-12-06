@@ -39,6 +39,24 @@ export function finishKeys(i) { state = { ...state, keysDone: { ...(state.keysDo
 export function addXp(xp) { state = { ...state, xp: state.xp + xp }; markDay(); save(); }
 export const dueIds = () => Object.entries(state.known).filter(([, c]) => c.due <= Date.now()).map(([id]) => +id);
 export function setSetting(k, v) { state = { ...state, settings: { ...state.settings, [k]: v } }; save(); }
+// last reading position (chapter, verse) for "continue reading"
+export function setLastRead(s, a) { if (state.lastRead && state.lastRead.s === s && state.lastRead.a === a) return; state = { ...state, lastRead: { s, a, t: Date.now() } }; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ } }
+// progress transfer (Safari and the home-screen app have separate storage on iOS): a copy-paste code
+export function exportProgress() {
+  const { settings, ...data } = state;
+  return "bina1:" + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+export function importProgress(code) {
+  const m = String(code || "").trim().match(/^bina1:([A-Za-z0-9+/=\s]+)$/);
+  if (!m) return false;
+  let d; try { d = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g, ""))))); } catch { return false; }
+  if (!d || typeof d.known !== "object") return false;
+  const known = { ...state.known };   // merge: keep the stronger card of each word
+  for (const id in d.known) { const a = known[id], b = d.known[id]; if (!a || (b.reps || 0) > (a.reps || 0) || ((b.reps || 0) === (a.reps || 0) && (b.interval || 0) > (a.interval || 0))) known[id] = b; }
+  state = { ...state, known, lessonsDone: { ...(d.lessonsDone || {}), ...state.lessonsDone }, keysDone: { ...(d.keysDone || {}), ...(state.keysDone || {}) },
+    xp: Math.max(state.xp || 0, d.xp || 0), days: [...new Set([...(state.days || []), ...(d.days || [])])].sort().slice(-400), lastRead: state.lastRead || d.lastRead };
+  save(); return true;
+}
 export function resetAll() { state = blank(); save(); }
 // share of all Torah words whose lemma you know
 export function coverage(counts, totalWords, known = state.known) {
