@@ -35,6 +35,8 @@ export function learn(ids) {
   state = { ...state, known: k }; save();
 }
 export function finishLesson(i, xp) { state = { ...state, lessonsDone: { ...state.lessonsDone, [i]: true }, xp: state.xp + xp }; markDay(); save(); }
+export function finishRead(i, xp) { state = { ...state, readDone: { ...(state.readDone || {}), [i]: true }, xp: state.xp + xp }; markDay(); save(); }
+export function markVerse(k) { if ((state.versesRead || {})[k]) return; state = { ...state, versesRead: { ...(state.versesRead || {}), [k]: true }, xp: state.xp + 3 }; markDay(); save(); }
 export function finishKeys(i) { state = { ...state, keysDone: { ...(state.keysDone || {}), [i]: true }, xp: state.xp + 15 }; markDay(); save(); }
 export function addXp(xp) { state = { ...state, xp: state.xp + xp }; markDay(); save(); }
 export const dueIds = () => Object.entries(state.known).filter(([, c]) => c.due <= Date.now()).map(([id]) => +id);
@@ -53,7 +55,7 @@ export function importProgress(code) {
   if (!d || typeof d.known !== "object") return false;
   const known = { ...state.known };   // merge: keep the stronger card of each word
   for (const id in d.known) { const a = known[id], b = d.known[id]; if (!a || (b.reps || 0) > (a.reps || 0) || ((b.reps || 0) === (a.reps || 0) && (b.interval || 0) > (a.interval || 0))) known[id] = b; }
-  state = { ...state, known, lessonsDone: { ...(d.lessonsDone || {}), ...state.lessonsDone }, keysDone: { ...(d.keysDone || {}), ...(state.keysDone || {}) },
+  state = { ...state, known, lessonsDone: { ...(d.lessonsDone || {}), ...state.lessonsDone }, keysDone: { ...(d.keysDone || {}), ...(state.keysDone || {}) }, readDone: { ...(d.readDone || {}), ...(state.readDone || {}) }, versesRead: { ...(d.versesRead || {}), ...(state.versesRead || {}) },
     xp: Math.max(state.xp || 0, d.xp || 0), days: [...new Set([...(state.days || []), ...(d.days || [])])].sort().slice(-400), lastRead: state.lastRead || d.lastRead };
   save(); return true;
 }

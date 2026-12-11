@@ -26,3 +26,8 @@ export function refLabel(books, k, lang) {
 }
 export const AFFIX = {};
 export const loadAffixes = () => get("data/affixes.json").then((d) => { d.items.forEach((it) => { AFFIX[it.id] = it; }); return d; });
+
+// reading practice («Учусь читать»): easy words + short verses with TAHOT transliteration, neural-voiced
+export const loadReading = () => get(`data/reading.json?v=${DATA_VERSION}`);
+export const readWordAudio = (n) => `${BASE}audio/r/w/${String(n).padStart(3, "0")}.mp3`;
+export const readVerseAudio = (n) => `${BASE}audio/r/v/${String(n).padStart(3, "0")}.mp3`;

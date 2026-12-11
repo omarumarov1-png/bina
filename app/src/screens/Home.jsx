@@ -41,6 +41,10 @@ export default function Home({ data, go }) {
           <div className="vday"><Ayah k={k} ayah={data.examples[k]} lemmasById={data.byId} label={refLabel(data.books, k, st.settings.lang)} size={1.45} />
             <button className="btn ghost vday-go" onClick={() => go(`read/${ch}/${vs}`)}>{t("openChapter")} →</button></div></>;
       })()}
+      <Divider /><h2 className="sec">{t("abc")}</h2>
+      {(() => { const nd = Object.keys(st.readDone || {}).length, nv = Object.keys(st.versesRead || {}).length;
+        return <button className="abc-home" onClick={() => go("abc")}><Heb size={2}>אָלֶף־בֵּית</Heb>
+          <span><b>{t("abc")}</b><small>{nd || nv ? `${t("lesson")}: ${nd} · ${t("verses")}: ${nv}` : t("abcHome")}</small></span><i aria-hidden="true">→</i></button>; })()}
       <Divider /><h2 className="sec">{t("keys")}</h2>
       <p className="hint">{t("keysHint")}</p>
       <div className="keys-row">{data.affixes.lessons.map((ids, i) => { const done = (st.keysDone || {})[i];
