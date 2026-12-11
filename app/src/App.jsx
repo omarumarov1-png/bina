@@ -8,7 +8,7 @@ import Lesson from "./screens/Lesson";
 import Review from "./screens/Review";
 import { Surah, SurahList } from "./screens/Reader";
 import Settings from "./screens/Settings";
-import { AbcHub, AbcVerse, AbcWords } from "./screens/Abc";
+import { AbcAlef, AbcHub, AbcVerse, AbcWords } from "./screens/Abc";
 const I = {
   home: <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>,
   read: <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zm0 0v13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>,
@@ -33,7 +33,7 @@ export default function App() {
   else if (a === "review") screen = <Review data={data} go={go} />;
   else if (a === "keys") screen = <Keys key={b} data={data} idx={Math.min(+b || 0, data.affixes.lessons.length - 1)} go={go} />;
   else if (a === "read") screen = b ? <Surah data={data} s={Math.min(Math.max(1, +b || 1), data.books.chapters.length)} v={+c || 0} go={go} /> : <SurahList data={data} go={go} />;
-  else if (a === "abc") screen = b === "w" ? <AbcWords key={c} idx={+c || 0} go={go} /> : b === "v" ? <AbcVerse key={c + "/" + r.split("/")[3]} data={data} s={+c} a={+r.split("/")[3]} go={go} /> : <AbcHub data={data} go={go} />;
+  else if (a === "abc") screen = b === "alef" ? <AbcAlef go={go} /> : b === "w" ? <AbcWords key={c} idx={+c || 0} go={go} /> : b === "v" ? <AbcVerse key={c + "/" + r.split("/")[3]} data={data} s={+c} a={+r.split("/")[3]} go={go} /> : <AbcHub data={data} go={go} />;
   else if (a === "settings") screen = <Settings />;
   else screen = <Home data={data} go={go} />;
   const tab = (id, label, icon) => <button aria-current={(a || "") === id} onClick={() => go(id)}><span className="ti">{icon}</span>{label}</button>;

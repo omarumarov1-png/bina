@@ -5,7 +5,7 @@ import AudioBtn from "../components/AudioBtn";
 import TrText from "../components/TrText";
 import { Divider, Rosette, Star8, toAr } from "../components/Ornaments";
 import { loadReading, readVerseAudio, readWordAudio, refLabel } from "../data";
-import { play, stop } from "../audio";
+import { play, setRate, stop } from "../audio";
 import { finishRead, getState, markVerse, useStore } from "../store";
 import { t } from "../i18n";
 const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
@@ -36,6 +36,10 @@ export function AbcHub({ data, go }) {
     <div className="page">
       <div className="quiz-top"><button className="x" onClick={() => go("")}>✕</button><h1 className="abc-h">{t("abc")}</h1></div>
       <p className="hint">{t("abcHint")}</p>
+      <div className="abc-top">
+        <button className="abc-home" onClick={() => go("abc/alef")}><Heb size={1.8}>א ב ג</Heb><span><b>{t("abcAlef")}</b><small>{t("abcAlefSub")}</small></span><i aria-hidden="true">→</i></button>
+        {next !== -1 && <button className="btn big" onClick={() => go(`abc/w/${next}`)}>{next ? t("continue") : t("start")} · {t("lesson")} {next + 1}</button>}
+      </div>
       <Divider /><h2 className="sec">{t("abcWordsSec")}</h2>
       <div className="path">{R.lessons.map((L, i) => {
         const head = L.lv !== lastLv ? <div key={"h" + i} className="part"><Star8 size={30} className="part-star">{toAr(L.lv)}</Star8><span>{lvName(L.lv)}</span></div> : null;
@@ -115,7 +119,9 @@ export function AbcWords({ idx, go }) {
 export function AbcVerse({ data, s, a, go }) {
   const st = useStore(); const [R, err] = useReading();
   const [hide, setHide] = useState(false); const [open, setOpen] = useState({}); const [hi, setHi] = useState(-1); const run = useRef(0);
-  useEffect(() => () => { run.current++; stop(); }, [s, a]);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { setRate(slow ? 0.75 : 1); }, [slow]);
+  useEffect(() => () => { run.current++; stop(); setRate(1); }, [s, a]);
   useEffect(() => { setOpen({}); setHi(-1); }, [s, a, hide]);
   if (!R) return <Loading err={err} />;
   const all = [...R.famous, ...R.short]; const k = `${s}:${a}`; const i = all.findIndex((v) => v.k === k);
@@ -143,6 +149,7 @@ export function AbcVerse({ data, s, a, go }) {
         <div className="abc-actions">
           <button className="btn" onClick={readAlong}>{t("abcAlong")}</button>
           <AudioBtn url={readVerseAudio(v.va)} label={t("abcWhole")} />
+          <button className={"abc-slow" + (slow ? " on" : "")} aria-pressed={slow} onClick={() => setSlow(!slow)}>🐢 {t("abcSlow")}</button>
         </div>
         <div className="seg abc-toggle"><button aria-pressed={!hide} onClick={() => setHide(false)}>{t("abcShowTl")}</button>
           <button aria-pressed={hide} onClick={() => setHide(true)}>{t("abcSelf")}</button></div>
@@ -153,5 +160,53 @@ export function AbcVerse({ data, s, a, go }) {
         <button className="btn ghost" disabled={!prev} onClick={() => prev && goV(prev)}>← {t("abcPrev")}</button>
         <button className="btn" onClick={() => { markVerse(k); next ? goV(next) : go("abc"); }}>{next ? t("abcNext") + " →" : t("abc")}</button>
       </div>
+    </div>);
+}
+
+// ---------- letters and vowel signs ----------
+// [letter, final form, name (pointed), Russian name, English name, sound (as in the transliteration), note key]
+const LETTERS = [
+  ["א", "", "אָלֶף", "алеф", "alef", "—", "abcMute"], ["ב", "", "בֵּית", "бет", "bet", "b / v", "abcDagesh"], ["ג", "", "גִּימֶל", "гимель", "gimel", "g", ""],
+  ["ד", "", "דָּלֶת", "далет", "dalet", "d", ""], ["ה", "", "הֵא", "хэй", "he", "h", "abcHEnd"], ["ו", "", "וָו", "вав", "vav", "v", "abcVav"],
+  ["ז", "", "זַיִן", "заин", "zayin", "z", ""], ["ח", "", "חֵית", "хет", "chet", "ch", "abcCh"], ["ט", "", "טֵית", "тет", "tet", "t", ""],
+  ["י", "", "יוֹד", "йуд", "yod", "y", ""], ["כ", "ך", "כַּף", "каф", "kaf", "k / kh", "abcDagesh"], ["ל", "", "לָמֶד", "ламед", "lamed", "l", ""],
+  ["מ", "ם", "מֵם", "мем", "mem", "m", ""], ["נ", "ן", "נוּן", "нун", "nun", "n", ""], ["ס", "", "סָמֶךְ", "самех", "samekh", "s", ""],
+  ["ע", "", "עַיִן", "аин", "ayin", "—", "abcMute"], ["פ", "ף", "פֵּא", "пэй", "pe", "p / f", "abcDagesh"], ["צ", "ץ", "צָדִי", "цади", "tsadi", "tz", ""],
+  ["ק", "", "קוֹף", "куф", "qof", "k", ""], ["ר", "", "רֵישׁ", "рейш", "resh", "r", ""], ["ש", "", "שִׁין", "шин", "shin", "sh / s", "abcShin"], ["ת", "", "תָּו", "тав", "tav", "t", ""],
+];
+// [mark on bet, Russian name, English name, sound]
+const VOWELS = [["בָּ", "камац", "kamatz", "a"], ["בַּ", "патах", "patach", "a"], ["בֵּ", "цере", "tsere", "e"], ["בֶּ", "сеголь", "segol", "e"], ["בִּ", "хирик", "chirik", "i"],
+  ["בֹּ", "холам", "cholam", "o"], ["בּוֹ", "холам с вав", "cholam with vav", "o"], ["בֻּ", "кубуц", "kubutz", "u"], ["בּוּ", "шурук", "shuruk", "u"],
+  ["בְּ", "шва", "shva", "e / —"], ["אֲ", "хатаф-патах", "chataf patach", "a"], ["אֱ", "хатаф-сеголь", "chataf segol", "e"], ["אֳ", "хатаф-камац", "chataf kamatz", "o"]];
+const strip = (h) => h.replace(/[\u0591-\u05C7]/g, "");
+export function AbcAlef({ go }) {
+  const st = useStore(); const [R, err] = useReading();
+  if (!R) return <Loading err={err} />;
+  const pool = [...R.lessons.flatMap((L) => L.w), ...[...R.famous, ...R.short].flatMap((v) => v.w.map((w, j) => ({ h: w[0].replace(/־$/, ""), tl: w[1], a: v.wa[j] })))];
+  const FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+  const example = (L) => pool.find((w) => strip(w.h)[0] === L[0] && !/יהוה/.test(strip(w.h)) && w.tl[0] !== "-");
+  const finEx = (f) => pool.find((w) => strip(w.h).endsWith(f) && !/יהוה/.test(strip(w.h)));
+  return (
+    <div className="page">
+      <div className="quiz-top"><button className="x" onClick={() => { stop(); go("abc"); }}>✕</button><h1 className="abc-h">{t("abcAlef")}</h1></div>
+      <p className="hint">{t("abcAlefHint")}</p>
+      <div className="alef-grid">{LETTERS.map((L, i) => { const ex = example(L);
+        return <div key={L[0]} className="alef-cell">
+          <button className="alef-l" onClick={() => play(`${import.meta.env.BASE_URL}audio/r/l/${String(i + 1).padStart(2, "0")}.mp3`)} aria-label={L[4]}>
+            <Heb size={2.6}>{L[0]}</Heb>{L[1] && <Heb size={1.5} className="alef-fin">{L[1]}</Heb>}</button>
+          <b>{en() ? L[4] : L[3]}</b><span className="alef-s" lang="en">{L[5]}</span>
+          {L[6] && <small className="alef-n">{t(L[6])}</small>}
+          {ex && <button className="alef-ex" onClick={() => play(readWordAudio(ex.a))}><Heb size={1.25}>{ex.h}</Heb><small lang="en">{ex.tl}</small></button>}
+        </div>; })}</div>
+      <Divider /><h2 className="sec">{t("abcFinals")}</h2>
+      <p className="hint">{t("abcFinalsHint")}</p>
+      <div className="alef-fins">{Object.entries(FIN).map(([f, b]) => { const ex = finEx(f);
+        return <div key={f} className="alef-cell"><span className="alef-pair"><Heb size={1.6}>{b}</Heb> → <Heb size={2}>{f}</Heb></span>
+          {ex && <button className="alef-ex" onClick={() => play(readWordAudio(ex.a))}><Heb size={1.25}>{ex.h}</Heb><small lang="en">{ex.tl}</small></button>}</div>; })}</div>
+      <Divider /><h2 className="sec">{t("abcVowels")}</h2>
+      <p className="hint">{t("abcVowelsHint")}</p>
+      <div className="alef-vowels">{VOWELS.map((V) => <div key={V[0]} className="alef-v"><Heb size={2.2}>{V[0]}</Heb><b lang="en">{V[0].startsWith("א") ? V[3] : "b" + V[3].replace(" / —", " / b")}</b><small>{en() ? V[2] : V[1]}</small></div>)}</div>
+      <p className="hint">{t("abcShvaHint")}</p>
+      <div className="sticky-actions"><button className="btn big" onClick={() => go("abc/w/0")}>{t("abcToWords")} →</button></div>
     </div>);
 }

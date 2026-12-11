@@ -1,12 +1,13 @@
 // One shared <audio> for recorded headwords + the device's Hebrew voice for any other word. Every play starts from a tap.
 import { getState } from "./store";
-let el = null, current = null, onEnd = null;
+let el = null, current = null, onEnd = null, rate = 1;
+export function setRate(r) { rate = r; if (el) { el.defaultPlaybackRate = r; el.playbackRate = r; } }
 export function play(url, done, { auto = false } = {}) {
   if (auto && getState().settings.silent) { done && done(); return false; }
   stopSpeech();
   if (!el) { el = new Audio(); el.preload = "auto"; window.__binaAudio = el; el.addEventListener("ended", () => { current = null; onEnd && onEnd(); }); }
   if (current === url && !el.paused) { el.pause(); current = null; onEnd && onEnd(); return false; }
-  onEnd = done || null; current = url; el.src = url;
+  onEnd = done || null; current = url; el.src = url; el.defaultPlaybackRate = rate; el.playbackRate = rate;
   el.play().catch(() => { current = null; done && done(); });
   return true;
 }
