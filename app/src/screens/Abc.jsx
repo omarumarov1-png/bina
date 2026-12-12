@@ -86,7 +86,7 @@ export function AbcWords({ idx, go }) {
   const [step, setStep] = useState(0); const [shown, setShown] = useState(false);
   const [qi, setQi] = useState(0); const [pick, setPick] = useState(null); const [right, setRight] = useState(0); const [doneR, setDoneR] = useState(null);
   const L = R && R.lessons[idx];
-  const qs = useMemo(() => (L ? buildQ(L.w, st.settings.silent) : []), [L]);
+  const qs = useMemo(() => (L ? buildQ(L.w, st.settings.silent || st.settings.muted) : []), [L]);
   useEffect(() => { if (L && step < L.w.length && shown) play(readWordAudio(L.w[step].a), null, { auto: true }); }, [shown, step, L]);
   useEffect(() => { const q = qs[qi]; if (q && q.kind === "hear" && step >= (L ? L.w.length : 0)) play(readWordAudio(q.w.a), null, { auto: true }); }, [qi, qs, step]);
   if (!R) return <Loading err={err} />;
@@ -283,7 +283,7 @@ function phraseQs(G, silent) {
 export function AbcPhrases({ data, idx, go }) {
   const st = useStore(); const [R, err] = useReading(); const [step, setStep] = useState(0); const [res, setRes] = useState(null);
   const G = R && R.phrases && R.phrases[idx];
-  const qs = useMemo(() => (G ? phraseQs(G, st.settings.silent) : []), [G]);
+  const qs = useMemo(() => (G ? phraseQs(G, st.settings.silent || st.settings.muted) : []), [G]);
   if (!R) return <Loading err={err} />;
   if (!G) { go("abc"); return null; }
   const n = G.p.length, total = n + qs.length;
@@ -324,7 +324,7 @@ export function AbcLines({ data, idx, go }) {
   const st = useStore(); const [R, err] = useReading(); const [step, setStep] = useState(0); const [res, setRes] = useState(null);
   const L = R && R.lines && R.lines[idx];
   const vs = useMemo(() => { if (!L) return []; const all = [...R.famous, ...R.short, ...(R.more || [])]; return L.v.map((k) => all.find((v) => v.k === k)); }, [L]);
-  const qs = useMemo(() => (vs.length ? lineQs(vs, null, st.settings.silent) : []), [vs]);
+  const qs = useMemo(() => (vs.length ? lineQs(vs, null, st.settings.silent || st.settings.muted) : []), [vs]);
   if (!R) return <Loading err={err} />;
   if (!L) { go("abc"); return null; }
   const n = vs.length, total = n + qs.length;

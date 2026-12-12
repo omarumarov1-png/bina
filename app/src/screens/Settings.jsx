@@ -10,6 +10,7 @@ export default function Settings() {
       <h1 className="title">{t("settings")}</h1>
       <div className="set"><span>{t("language")}</span>{seg("lang", [["ru", "Русский"], ["en", "English"]], s.lang)}</div>
       <div className="set"><span>{t("theme")}</span>{seg("theme", [["light", t("themeLight")], ["dark", t("themeDark")], ["auto", t("themeAuto")]], s.theme || "light")}</div>
+      <div className="set"><span>{t("sound")}<small className="muted block">{t("soundHint")}</small></span>{seg("muted", [[false, t("on")], [true, t("off")]], !!s.muted)}</div>
       <div className="set"><span>{t("silent")}<small className="muted block">{t("silentHint")}</small></span>{seg("silent", [[false, t("off")], [true, t("on")]], !!s.silent)}</div>
       <div className="set"><span>{t("listenEx")}</span>{seg("listenEx", [[true, t("on")], [false, t("off")]], s.listenEx !== false)}</div>
       <div className="set"><span>{t("translit")}</span>{seg("translit", [[true, t("on")], [false, t("off")]], s.translit)}</div>

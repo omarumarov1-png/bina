@@ -3,6 +3,7 @@ import { getState } from "./store";
 let el = null, current = null, onEnd = null, rate = 1;
 export function setRate(r) { rate = r; if (el) { el.defaultPlaybackRate = r; el.playbackRate = r; } }
 export function play(url, done, { auto = false } = {}) {
+  if (getState().settings.muted) { done && done(); return false; }   // sound switched off: nothing plays at all
   if (auto && getState().settings.silent) { done && done(); return false; }
   stopSpeech();
   if (!el) { el = new Audio(); el.preload = "auto"; window.__binaAudio = el; el.addEventListener("ended", () => { current = null; onEnd && onEnd(); }); }
@@ -18,7 +19,7 @@ export const canSpeak = () => !!synth;
 function stopSpeech() { try { synth && synth.cancel(); } catch { /* ignore */ } }
 // speak pointed Hebrew with the device voice (the Name is read as "Adonai")
 export function speak(text, done) {
-  if (!synth) { done && done(); return false; }
+  if (!synth || getState().settings.muted) { done && done(); return false; }
   if (el) el.pause();
   stopSpeech();
   const u = new SpeechSynthesisUtterance(text.replace(/יְהוָה|יְהֹוָה|יהוה/g, "אֲדֹנָי").replace(/־/g, " "));

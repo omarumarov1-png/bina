@@ -287,3 +287,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .abc-slot .ar { color: var(--ar-ink); }
 .abc-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .abc-bank .opt { min-height: 54px; padding: 8px 14px; }
 .abc-w.wrong { background: var(--bad-soft); border-color: var(--bad); }
+
+.top-tools { gap: 8px; } .x.snd.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
