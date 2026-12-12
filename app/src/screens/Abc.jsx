@@ -85,6 +85,7 @@ export function AbcWords({ idx, go }) {
   const st = useStore(); const [R, err] = useReading();
   const [step, setStep] = useState(0); const [shown, setShown] = useState(false);
   const [qi, setQi] = useState(0); const [pick, setPick] = useState(null); const [right, setRight] = useState(0); const [doneR, setDoneR] = useState(null);
+  const advT = useRef(null); const nextRef = useRef(null); useEffect(() => () => clearTimeout(advT.current), []);
   const L = R && R.lessons[idx];
   const qs = useMemo(() => (L ? buildQ(L.w, st.settings.silent || st.settings.muted) : []), [L]);
   useEffect(() => { if (L && step < L.w.length && shown) play(readWordAudio(L.w[step].a), null, { auto: true }); }, [shown, step, L]);
@@ -115,8 +116,10 @@ export function AbcWords({ idx, go }) {
       </div>);
   }
   const q = qs[qi];
-  const answer = (o) => { if (pick) return; setPick(o); if (o === q.w) setRight(right + 1); play(readWordAudio(q.w.a), null, { auto: true }); };
-  const nextQ = () => { stop(); setPick(null); if (qi + 1 < qs.length) setQi(qi + 1); else { const r = { right, total: qs.length }; finishRead(idx, 8 + right * 2); setDoneR(r); } };
+  const answer = (o) => { if (pick) return; setPick(o); if (o === q.w) setRight(right + 1); play(readWordAudio(q.w.a), null, { auto: true });
+    clearTimeout(advT.current); advT.current = setTimeout(() => nextRef.current(), o === q.w ? 900 : 1600); };   // moves on by itself; a tap skips the wait
+  const nextQ = () => { clearTimeout(advT.current); stop(); setPick(null); if (qi + 1 < qs.length) setQi(qi + 1); else { const r = { right, total: qs.length }; finishRead(idx, 8 + right * 2); setDoneR(r); } };
+  nextRef.current = nextQ;
   return (
     <div className="page quiz">{top(n + qi)}
       <p className="ask">{q.kind === "tl" ? t("abcHowRead") : t("abcHearPick")}</p>
@@ -124,8 +127,7 @@ export function AbcWords({ idx, go }) {
       <div className={"opts" + (q.kind === "hear" ? " ar-opts" : "")}>{q.opts.map((o, i) => {
         const cls = pick ? (o === q.w ? " right" : o === pick ? " wrongpick" : " dim") : "";
         return <button key={i} className={"opt" + cls} onClick={() => answer(o)}>{q.kind === "tl" ? <span lang="en" className="abc-opt-tl">{o.tl}</span> : <Heb size={1.7}>{o.h}</Heb>}</button>; })}</div>
-      {pick && <div className={"abc-fb " + (pick === q.w ? "good" : "bad")}><b>{pick === q.w ? t("correct") : t("wrong")}</b> <Heb size={1.4}>{q.w.h}</Heb> <span lang="en">{q.w.tl}</span> — {wordMeaning(q.w)}</div>}
-      {pick && <div className="sticky-actions"><button className="btn big" onClick={nextQ}>{t("next")}</button></div>}
+      {pick && <button className={"abc-fb tap " + (pick === q.w ? "good" : "bad")} onClick={nextQ} aria-label={t("next")}><b>{pick === q.w ? t("correct") : t("wrong")}</b> <Heb size={1.4}>{q.w.h}</Heb> <span lang="en">{q.w.tl}</span> — {wordMeaning(q.w)}<i className="verdict-timer" style={{ animationDuration: pick === q.w ? "900ms" : "1600ms" }} /></button>}
     </div>);
 }
 
@@ -229,16 +231,19 @@ export function AbcAlef({ go }) {
 // kinds: tl (Hebrew → pick reading), hear (audio → pick Hebrew), build (put the words in order), find (tap the word read as …), verse (audio → pick the verse)
 function Drill({ qs, top, onDone }) {
   const [qi, setQi] = useState(0); const [pick, setPick] = useState(null); const [built, setBuilt] = useState([]); const [right, setRight] = useState(0);
+  const advT = useRef(null); const nextRef = useRef(null); useEffect(() => () => clearTimeout(advT.current), []);
   const q = qs[qi];
   useEffect(() => { setPick(null); setBuilt([]); if (q && (q.kind === "hear" || q.kind === "verse" || q.kind === "build") && q.audio) play(q.audio, null, { auto: true }); }, [qi]);
   if (!q) return null;
-  const finish = (ok) => { setPick(ok ? "ok" : "no"); if (ok) setRight(right + 1); if (q.audio && q.kind !== "hear" && q.kind !== "verse") play(q.audio, null, { auto: true }); };
+  const finish = (ok) => { setPick(ok ? "ok" : "no"); if (ok) setRight(right + 1); if (q.audio && q.kind !== "hear" && q.kind !== "verse") play(q.audio, null, { auto: true });
+    clearTimeout(advT.current); advT.current = setTimeout(() => nextRef.current(), ok ? 900 : 1800); };   // moves on by itself; a tap skips the wait
   const answer = (i) => { if (pick) return; finish(i === q.ans); setPick(i === q.ans ? "ok" : { i }); };
   const tapBank = (j) => { if (pick || built.includes(j)) return; const nb = [...built, j]; setBuilt(nb); play(readWordAudio(q.bank[j].a), null, { auto: true });
     if (nb.length === q.words.length) finish(nb.every((b, n) => q.bank[b].h === q.words[n].h)); };
   const unTap = (n) => { if (!pick) setBuilt(built.slice(0, n)); };
   const ok = pick === "ok";
-  const next = () => { stop(); if (qi + 1 < qs.length) setQi(qi + 1); else onDone({ right, total: qs.length }); };
+  const next = () => { clearTimeout(advT.current); stop(); if (qi + 1 < qs.length) setQi(qi + 1); else onDone({ right, total: qs.length }); };
+  nextRef.current = next;
   return (
     <div className="page quiz">{top(qi)}
       <p className="ask">{t("abcQ_" + q.kind)}</p>
@@ -252,8 +257,7 @@ function Drill({ qs, top, onDone }) {
       {(q.kind === "tl" || q.kind === "hear" || q.kind === "verse") && <div className={"opts" + (q.kind === "hear" && !q.long ? " ar-opts" : "")}>{q.opts.map((o, i) => {
         const cls = pick ? (i === q.ans ? " right" : pick.i === i ? " wrongpick" : " dim") : "";
         return <button key={i} className={"opt" + cls} onClick={() => answer(i)}>{q.kind === "tl" ? <span lang="en" className="abc-opt-tl">{o}</span> : <Heb size={q.kind === "verse" ? 1.35 : 1.6}>{o}</Heb>}</button>; })}</div>}
-      {pick && <div className={"abc-fb " + (ok ? "good" : "bad")}><b>{ok ? t("correct") : t("wrong")}</b> <Heb size={1.3}>{q.solH}</Heb> <span lang="en">{q.solTl}</span></div>}
-      {pick && <div className="sticky-actions"><button className="btn big" onClick={next}>{t("next")}</button></div>}
+      {pick && <button className={"abc-fb tap " + (ok ? "good" : "bad")} onClick={next} aria-label={t("next")}><b>{ok ? t("correct") : t("wrong")}</b> <Heb size={1.3}>{q.solH}</Heb> <span lang="en">{q.solTl}</span><i className="verdict-timer" style={{ animationDuration: ok ? "900ms" : "1800ms" }} /></button>}
     </div>);
 }
 const DoneScreen = ({ r, nextLabel, onNext, go }) => (

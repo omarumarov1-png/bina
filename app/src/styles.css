@@ -289,3 +289,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .abc-w.wrong { background: var(--bad-soft); border-color: var(--bad); }
 
 .top-tools { gap: 8px; } .x.snd.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.abc-fb.tap { width: 100%; border: 0; font: inherit; cursor: pointer; animation: rise .18s ease-out; }
+.abc-fb.tap .verdict-timer { flex-basis: 100%; margin-top: 4px; }
