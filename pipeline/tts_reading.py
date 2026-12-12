@@ -8,10 +8,10 @@ async def one(kind, i, text, sem):
     async with sem:
         for t in range(5):
             try:
-                await asyncio.wait_for(edge_tts.Communicate(text, 'he-IL-AvriNeural', rate='-15%' if kind == 'w' else '-20%').save(p), 60); return
+                await asyncio.wait_for(edge_tts.Communicate(text, 'he-IL-AvriNeural', rate='-15%' if kind != 'v' else '-20%').save(p), 60); return
             except Exception: await asyncio.sleep(2 + t * 3)
         print('FAIL', kind, i)
 async def main():
     sem = asyncio.Semaphore(6)
-    await asyncio.gather(*(one(k, i, s, sem) for k in ('w', 'v') for i, s in T[k].items()))
-asyncio.run(main()); print('done', len(os.listdir(OUT + 'w')), len(os.listdir(OUT + 'v')))
+    await asyncio.gather(*(one(k, i, s, sem) for k in ('w', 'v', 'p') for i, s in T[k].items()))
+asyncio.run(main()); print('done', *[len(os.listdir(OUT + k)) for k in ('w', 'v', 'p')])

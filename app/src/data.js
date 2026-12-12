@@ -31,3 +31,4 @@ export const loadAffixes = () => get("data/affixes.json").then((d) => { d.items.
 export const loadReading = () => get(`data/reading.json?v=${DATA_VERSION}`);
 export const readWordAudio = (n) => `${BASE}audio/r/w/${String(n).padStart(3, "0")}.mp3`;
 export const readVerseAudio = (n) => `${BASE}audio/r/v/${String(n).padStart(3, "0")}.mp3`;
+export const readPhraseAudio = (n) => `${BASE}audio/r/p/${String(n).padStart(3, "0")}.mp3`;
