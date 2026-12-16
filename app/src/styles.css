@@ -291,3 +291,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top-tools { gap: 8px; } .x.snd.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
 .abc-fb.tap { width: 100%; border: 0; font: inherit; cursor: pointer; animation: rise .18s ease-out; }
 .abc-fb.tap .verdict-timer { flex-basis: 100%; margin-top: 4px; }
+.offline .pack { border: 1px solid var(--line, #e5ded0); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+.offline .pack-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.offline .pack-head em { font-style: normal; font-size: 13px; opacity: .7; white-space: nowrap; }
+.offline .pack p { margin: 2px 0 6px; }
+.offline .pack-bar { height: 6px; border-radius: 99px; background: rgba(127,127,127,.18); overflow: hidden; }
+.offline .pack-bar i { display: block; height: 100%; background: #1D3F73; transition: width .3s; }
+.offline .pack-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; min-height: 34px; }
+.offline .btn.sm { padding: 6px 14px; font-size: 14px; width: auto; }
+.offline .ok { color: #1D3F73; font-weight: 600; }

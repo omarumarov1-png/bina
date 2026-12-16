@@ -2,12 +2,14 @@ import { useState } from "react";
 import { exportProgress, importProgress, resetAll, setSetting, useStore } from "../store";
 import { t } from "../i18n";
 import Heb from "../components/Heb";
+import Offline from "../components/Offline";
 export default function Settings() {
   const s = useStore().settings; const [sure, setSure] = useState(false);
   const seg = (key, opts, cur) => <div className="seg">{opts.map(([v, l]) => <button key={String(v)} aria-pressed={cur === v} onClick={() => { setSetting(key, v); if (key === "theme") setSetting("themeSet", true); }}>{l}</button>)}</div>;
   return (
     <div className="page settings">
       <h1 className="title">{t("settings")}</h1>
+      <Offline />
       <div className="set"><span>{t("language")}</span>{seg("lang", [["ru", "Русский"], ["en", "English"]], s.lang)}</div>
       <div className="set"><span>{t("theme")}</span>{seg("theme", [["light", t("themeLight")], ["dark", t("themeDark")], ["auto", t("themeAuto")]], s.theme || "light")}</div>
       <div className="set"><span>{t("sound")}<small className="muted block">{t("soundHint")}</small></span>{seg("muted", [[false, t("on")], [true, t("off")]], !!s.muted)}</div>
