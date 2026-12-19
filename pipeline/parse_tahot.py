@@ -1,10 +1,16 @@
 import re, json, collections, unicodedata
-BK={'Gen':1,'Exo':2,'Lev':3,'Num':4,'Deu':5}
+# Tanakh order: Torah, Nevi'im, Ketuvim (book numbers 1-5 unchanged, so Torah chapters keep their ids)
+TANAKH=['Gen','Exo','Lev','Num','Deu','Jos','Jdg','1Sa','2Sa','1Ki','2Ki','Isa','Jer','Ezk','Hos','Jol','Amo','Oba','Jon','Mic','Nam','Hab','Zep','Hag','Zec','Mal',
+        'Psa','Pro','Job','Sng','Rut','Lam','Ecc','Est','Dan','Ezr','Neh','1Ch','2Ch']
+BK={b:i+1 for i,b in enumerate(TANAKH)}
+FILES=['raw/tahot_torah.txt','raw/tahot_Jos-Est.txt','raw/tahot_Job-Sng.txt','raw/tahot_Isa-Mal.txt']
 CANT=re.compile('[֑-ֽ֯׀׃ׅׄ]')   # te'amim, meteg, paseq, sof pasuq, upper/lower dots
 def clean(h): return CANT.sub('', h).replace('־','־')
 words=[]; lemmas={}
-for line in open('raw/tahot_torah.txt',encoding='utf-8'):
-    m=re.match(r'^(Gen|Exo|Lev|Num|Deu)\.(\d+)\.(\d+)(?:\((\d+)\.(\d+)\))?#(\d+)=(\S+)\t',line)
+import itertools
+for line in itertools.chain.from_iterable(open(f,encoding='utf-8') for f in FILES):
+    m=re.match(r'^([1-3]?[A-Z][a-z]+)\.(\d+)\.(\d+)(?:\((\d+)\.(\d+)\))?#(\d+)=(\S+)\t',line)
+    if not m or m.group(1) not in BK: continue
     if not m: continue
     typ=m.group(7)
     if typ.startswith('X') or typ.startswith('K'): continue
@@ -23,7 +29,8 @@ for line in open('raw/tahot_torah.txt',encoding='utf-8'):
         if mm:
             g=mm.group(2).lstrip(': ').split('»')[0].split(':')[0].strip()
             lemmas[lem]={'heb':clean(mm.group(1)),'gloss':g}
-    words.append({'b':b,'ec':ec,'ev':ev,'hc':hc,'hv':hv,'segs':segs,'strongs':strongs,'main':main,'lem':lem,'tr':tr,'en':en.replace('/',' ').strip(),'gram':gram,'par':par})
+    words.append({'n':int(m.group(6)),'b':b,'ec':ec,'ev':ev,'hc':hc,'hv':hv,'segs':segs,'strongs':strongs,'main':main,'lem':lem,'tr':tr,'en':en.replace('/',' ').strip(),'gram':gram,'par':par})
+words.sort(key=lambda w:(w['b'],w['hc'],w['hv'],w['n']))   # Hebrew order (TAHOT lines follow English numbering)
 json.dump({'words':words,'lemmas':lemmas},open('tahot_parsed.json','w'),ensure_ascii=False)
 freq=collections.Counter(w['lem'] for w in words if w['lem'])
 tot=len(words); print('words',tot,'with lemma',sum(freq.values()),'lemmas',len(freq))

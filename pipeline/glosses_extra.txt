@@ -1,0 +1,200 @@
+601|Давид|David
+602|Иерусалим|Jerusalem
+603|Саул (Шауль)|Saul
+604|«слово, речение» (Господа)|utterance (of the LORD)
+605|царствовать|to reign
+606|который; что (арам.)|which, that (Aram.)
+607|пророк|prophet
+608|Господь (Имя; читается «Элохим»)|the LORD (the Name, read “Elohim”)
+609|Соломон (Шломо)|Solomon
+610|филистимлянин|Philistine
+611|нечестивый, злодей|wicked
+612|Вавилон|Babylon
+613|искать|to seek
+614|спасать|to save
+615|царь (арам.)|king (Aram.)
+616|понимать, разуметь|to understand
+617|хвалить, славить|to praise
+618|сильный, богатырь|mighty, hero
+619|праведность, правда|righteousness
+620|радоваться|to rejoice
+621|Сион|Zion
+622|мудрость|wisdom
+623|Ассирия (Ашшур)|Assyria
+624|множество, обилие|abundance
+625|Иеремия|Jeremiah
+626|Иоав|Joab
+627|Арам, Сирия|Aram
+628|конь|horse
+629|Самуил (Шмуэль)|Samuel
+630|престол, трон|throne
+631|стена (городская)|wall
+632|стыдиться|to be ashamed
+633|истина, верность|truth, faithfulness
+634|собирать|to gather
+635|Езекия (Хизкия)|Hezekiah
+636|сила|strength
+637|ярость, гнев|wrath
+638|свет|light
+639|захватить, взять|to capture
+640|уповать, доверять|to trust
+641|колесница|chariot
+642|прямой, праведный|upright
+643|правда, справедливость|justice
+644|язык|tongue, language
+645|царство|kingdom
+646|пастбище, предместье|pasture land
+647|пророчествовать|to prophesy
+648|благодарить, славить|to give thanks
+649|ложь|falsehood
+650|Авессалом (Авшалом)|Absalom
+651|крыло; край|wing; edge
+652|враг; теснота|enemy; distress
+653|Самария (Шомрон)|Samaria
+654|из, от (арам.)|from (Aram.)
+655|утешать; раскаиваться|to comfort; relent
+656|Аммон|Ammon
+657|Иеровоам|Jeroboam
+658|на, о (арам.)|on, concerning (Aram.)
+659|бежать|to run
+660|высота, капище|high place
+661|остаток, прочее|remainder
+662|за то что, потому что|because
+663|насыщаться|to be satisfied
+664|спасаться, избавлять|to escape
+665|Бог (арам.)|God (Aram.)
+666|радость|joy
+667|убитый, сражённый|slain
+668|преступление|transgression
+669|Ахав|Ahab
+670|знание|knowledge
+671|сила, крепость|strength
+672|рука, мышца|arm
+673|царство, царствование|kingship
+674|песнь|song
+675|совет|counsel
+676|дверь|door
+677|петь|to sing
+678|опустошать; ужасаться|to be desolate
+679|молиться|to pray
+680|далёкий|far
+681|Иосафат (Йеошафат)|Jehoshaphat
+682|множество, шум|multitude, tumult
+683|здесь|here
+684|как?|how?
+685|Вифлеем (Бейт-Лехем)|Bethlehem
+686|Ваал; хозяин|Baal; owner
+687|Ионафан (Йонатан)|Jonathan
+688|не (арам.)|not (Aram.)
+689|весь, всё (арам.)|all (Aram.)
+690|властвовать|to rule
+691|скрывать|to hide
+692|помогать|to help
+693|тьма|darkness
+694|халдеи|Chaldeans
+695|лев|lion
+696|пробуждать(ся)|to awake
+697|храм, чертог|temple, palace
+698|советовать|to advise
+699|сокровищница|treasury
+700|ездить верхом|to ride
+701|миловать|to be gracious
+702|спасение|salvation
+703|скала|rock
+704|жребий|lot
+705|беззаконие, нечестие|iniquity
+706|молитва|prayer
+707|железо|iron
+708|лук|bow
+709|отвергать|to reject
+710|болеть|to be sick
+711|святилище|sanctuary
+712|иудей|Jew
+713|пахать; замышлять; молчать|to plow; devise; be silent
+714|желать, благоволить|to delight in
+715|бедный, угнетённый|poor, afflicted
+716|восток|east
+717|стена|wall
+718|села (музыкальный знак)|Selah
+719|поношение|reproach
+720|беда, скорбь|distress
+721|добыча|spoil
+722|взывать, вопить|to cry out
+723|кедр|cedar
+724|суета, дуновение|vanity, breath
+725|чрево|womb
+726|почему?|why?
+727|шофар, труба|ram's horn
+728|Хеврон|Hebron
+729|быть дивным|to be wonderful
+730|Ливан|Lebanon
+731|Илия (Элияху)|Elijah
+732|сказать (арам.)|to say (Aram.)
+733|быть (арам.)|to be (Aram.)
+734|глупец|fool
+735|долина|valley
+736|смотреть|to look
+737|восток; восточный ветер|east wind
+738|не|not
+739|схватить|to seize
+740|трубить; вонзать|to blow; thrust
+741|холм|hill
+742|конец|end
+743|рассеивать(ся)|to scatter
+744|часть, доля|portion
+745|исцелять|to heal
+746|гроб, могила|grave
+747|спорить, судиться|to contend
+748|простирать|to spread out
+749|плечо|shoulder
+750|ров, яма|pit
+751|шеол, преисподняя|Sheol
+752|остаток|remnant
+753|бремя; пророчество|burden; oracle
+754|схватить|to seize
+755|делить|to divide
+756|бежать, убегать|to flee
+757|вставать рано|to rise early
+758|успевать, сходить (о духе)|to prosper; rush upon
+759|муж, человек|man
+760|руководить (хором)|to lead (music)
+761|боящийся|afraid
+762|щит|shield
+763|раздирать|to tear
+764|кончаться, быть совершенным|to be complete
+765|хранить|to guard
+766|Авенир|Abner
+767|Седекия (Цидкияху)|Zedekiah
+768|образовать, создавать|to form
+769|разуметь, преуспевать|to be prudent
+770|спотыкаться|to stumble
+771|ступать|to tread
+772|верёвка; удел|cord; region
+773|спор, тяжба|dispute
+774|возле, у|beside
+775|конец, будущее|end, future
+776|нищий|needy
+777|сила, могущество|might
+778|возлюбленный; дядя|beloved; uncle
+779|насилие|violence
+780|долина|valley
+781|Навуходоносор|Nebuchadnezzar
+782|Мордехай|Mordecai
+783|засыхать|to dry up
+784|обличать|to rebuke
+785|лес|forest
+786|насаждать|to plant
+787|трепетать; ждать|to tremble; wait
+788|переставать|to cease
+789|путь, стезя|path
+790|без|without
+791|скала, утёс|crag
+792|Аса|Asa
+793|Ииуй (Йеху)|Jehu
+794|Елисей (Элиша)|Elisha
+795|это, этот (арам.)|this (Aram.)
+796|Иов|Job
+797|удаляться|to be far
+798|всадник|horseman
+799|хвала|praise
+800|делать|to do

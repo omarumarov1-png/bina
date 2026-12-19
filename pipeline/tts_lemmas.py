@@ -1,7 +1,7 @@
 import asyncio, json, os, edge_tts
 L=json.load(open('../app/public/data/lemmas.json'))['lemmas']
 OUT='../app/public/audio/w/'
-SAY={3:'אֲדֹנָי'}
+SAY={3:'אֲדֹנָי',608:'אֱלֹהִים'}
 sem=None
 async def one(l):
     p=f"{OUT}{l['id']:03d}.mp3"

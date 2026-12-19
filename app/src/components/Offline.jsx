@@ -9,12 +9,12 @@ const PARTS = () => [
   { cache: "bina-audio-v1", urls: __OFFLINE__.audio.map((p) => abs(p)) },
 ];
 const S = {
-  ru: { title: "Офлайн", hint: "Скачайте всё один раз — и Бина работает без интернета: вся Тора, переводы, уроки и звук.",
+  ru: { title: "Офлайн", hint: "Скачайте всё один раз — и Бина работает без интернета: весь Танах, переводы, уроки и звук.",
     install: "Установить приложение", installed: "Приложение установлено ✓", iosHow: "Чтобы установить: в Safari нажмите «Поделиться» ↑, затем «На экран „Домой“».", otherHow: "Чтобы установить: в меню браузера выберите «Установить приложение» или «Добавить на главный экран».",
-    pack: "Вся Тора и звук для чтения", sub: "187 глав, переводы и все записи «Учусь читать»", get: "Скачать", retry: "Докачать", stop: "Пауза", del: "Удалить", ready: "Всё сохранено — можно без интернета", of: "из", failed: "не скачалось", used: "Занято на устройстве" },
-  en: { title: "Offline", hint: "Download everything once and Bina works without internet: the whole Torah, translations, lessons and audio.",
+    pack: "Весь Танах и звук для чтения", sub: "929 глав, переводы и все записи «Учусь читать»", get: "Скачать", retry: "Докачать", stop: "Пауза", del: "Удалить", ready: "Всё сохранено — можно без интернета", of: "из", failed: "не скачалось", used: "Занято на устройстве" },
+  en: { title: "Offline", hint: "Download everything once and Bina works without internet: the whole Tanakh, translations, lessons and audio.",
     install: "Install the app", installed: "App installed ✓", iosHow: "To install: in Safari tap Share ↑, then “Add to Home Screen”.", otherHow: "To install: choose “Install app” or “Add to Home screen” in the browser menu.",
-    pack: "The whole Torah and reading audio", sub: "187 chapters, translations and all “Learn to read” recordings", get: "Download", retry: "Resume", stop: "Pause", del: "Delete", ready: "All saved — works without internet", of: "of", failed: "failed", used: "Used on this device" },
+    pack: "The whole Tanakh and reading audio", sub: "929 chapters, translations and all “Learn to read” recordings", get: "Download", retry: "Resume", stop: "Pause", del: "Delete", ready: "All saved — works without internet", of: "of", failed: "failed", used: "Used on this device" },
 };
 export default function Offline() {
   const st = useStore().settings; const L = S[st.lang] || S.ru; const inst = useInstall();

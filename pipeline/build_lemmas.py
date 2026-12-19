@@ -1,5 +1,6 @@
 import json, collections, re
-d=json.load(open('tahot_parsed.json')); W=d['words']; LX=d['lemmas']
+d=json.load(open('tahot_parsed.json')); W_ALL=d['words']; LX=d['lemmas']
+W=[w for w in W_ALL if w['b']<=5]   # the 600 learning words stay ranked by the Torah alone (lemma id = rank = saved progress)
 def base(l): m=re.match(r'H(\d+)',l or ''); return 'H'+m.group(1).lstrip('0') if m else (l or '?')
 # verse keys: Hebrew numbering b:c:v (used for JPS); English numbering kept for Synodal
 verses=collections.OrderedDict()

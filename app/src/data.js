@@ -7,7 +7,7 @@ const get = (p) => (cache[p] ||= fetch(BASE + p).then((r) => { if (!r.ok) throw 
 export const loadLemmas = () => get("data/lemmas.json");      // {lemmas:[{id,ar,pos,count,ru,en,forms,ex}], counts, totalWords}
 export const loadExamples = () => get("data/examples.json");
 export const loadBooks = () => get("data/books.json");        // {books, chapters:[{s,b,c,verses}], parashot}
-export const DATA_VERSION = 1;
+export const DATA_VERSION = 2;
 export const loadChapter = (s) => get(`data/ch/${String(s).padStart(3, "0")}.json?v=${DATA_VERSION}`);
 export const loadChapterStats = () => get("data/chapter_stats.json");
 

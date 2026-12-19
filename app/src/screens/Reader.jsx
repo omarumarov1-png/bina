@@ -9,7 +9,8 @@ import { t } from "../i18n";
 import CopyBtn, { chapterWithRef } from "../components/CopyBtn";
 const pct = (stat, known) => { let n = 0; for (const id in stat.c) if (known[id]) n += stat.c[id]; return n / stat.t; };
 
-// Five books → chapter grid + weekly portions
+// Torah · Prophets · Writings → books → chapter grid (+ weekly portions for the Torah)
+const GROUPS = [[1, 5, "Тора", "Torah", "תּוֹרָה"], [6, 26, "Пророки", "Prophets", "נְבִיאִים"], [27, 39, "Писания", "Writings", "כְּתוּבִים"]];
 export function SurahList({ data, go }) {
   const st = useStore(); const [stats, setStats] = useState(null); const { books, chapters, parashot } = data.books;
   const [open, setOpen] = useState(() => { try { return +sessionStorage.getItem("bina-book") || 1; } catch { return 1; } });
@@ -17,12 +18,14 @@ export function SurahList({ data, go }) {
   useEffect(() => { loadChapterStats().then(setStats); }, []);
   const pick = (b) => { setOpen(b); try { sessionStorage.setItem("bina-book", b); } catch { /* ignore */ } };
   const en = st.settings.lang === "en"; const bk = books[open - 1];
+  const g = GROUPS.find(([x, y]) => open >= x && open <= y); const torah = open <= 5; const view = torah ? tab : "ch";
   return (
     <div className="page">
       <h1 className="title">{t("books")}</h1><Divider />
-      <div className="book-tabs">{books.map((b) => <button key={b.b} aria-pressed={open === b.b} onClick={() => pick(b.b)}><Heb size={1.05}>{b.he}</Heb><small>{en ? b.en : b.ru}</small></button>)}</div>
-      <div className="seg center-seg"><button aria-pressed={tab === "par"} onClick={() => setTab("par")}>{t("parashot")}</button><button aria-pressed={tab === "ch"} onClick={() => setTab("ch")}>{t("chapters")}</button></div>
-      {tab === "ch" ? (
+      <div className="seg center-seg tanakh-groups">{GROUPS.map((G) => <button key={G[0]} aria-pressed={g === G} onClick={() => pick(G[0])}><Heb size={.95}>{G[4]}</Heb><small>{en ? G[3] : G[2]}</small></button>)}</div>
+      <div className={"book-tabs" + (torah ? "" : " more-books")}>{books.slice(g[0] - 1, g[1]).map((b) => <button key={b.b} aria-pressed={open === b.b} onClick={() => pick(b.b)}><Heb size={1.05}>{b.he}</Heb><small>{en ? b.en : b.ru}</small></button>)}</div>
+      {torah && <div className="seg center-seg"><button aria-pressed={tab === "par"} onClick={() => setTab("par")}>{t("parashot")}</button><button aria-pressed={tab === "ch"} onClick={() => setTab("ch")}>{t("chapters")}</button></div>}
+      {view === "ch" ? (
         <div className="ch-grid">{bk.chapters.map((s) => { const c = chapters[s - 1]; const p = stats ? pct(stats[s - 1], st.known) : 0;
           return <button key={s} className="ch" onClick={() => go(`read/${s}`)}><b>{c.c}</b><Heb size={.85}>{toHeb(c.c)}</Heb><span className="mini"><i style={{ width: `${p * 100}%` }} /></span></button>; })}</div>
       ) : (

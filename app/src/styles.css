@@ -303,3 +303,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .copy-btn { display: inline-flex; align-items: center; gap: 6px; }
 .copy-btn svg { flex: none; }
 .sheet-copy { display: flex; justify-content: center; margin: 4px 0 10px; }
+.tanakh-groups { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.tanakh-groups button { display: grid; justify-items: center; gap: 0; line-height: 1.2; padding: 7px 4px; }
+.tanakh-groups button small { font-size: 12px; }
+.book-tabs.more-books { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.book-tabs.more-books button .he, .book-tabs.more-books button > :first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }

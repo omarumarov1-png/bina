@@ -1,13 +1,27 @@
 # Builds the app's static data from TAHOT (STEPBible, CC BY) + Synodal (PD) + JPS 1917 (PD, via Sefaria).
-import json, re, collections, unicodedata
+# Whole Tanakh; the Torah keeps chapter ids 1-187 and word ids 1-600 (saved progress), books 6-39 follow.
+import json, re, collections, unicodedata, synmap
 OUT='../app/public/data/'
 d=json.load(open('tahot_parsed.json')); W=d['words']
-L=json.load(open('lemmas_top600.json'))
+L=json.load(open('lemmas_top600.json'))+json.load(open('lemmas_extra200.json'))
 G={}
 for line in open('glosses.txt',encoding='utf-8'):
     p=line.rstrip('\n').split('|'); G[int(p[0])]=p
+for line in open('glosses_extra.txt',encoding='utf-8'):
+    p=line.rstrip('\n').split('|'); G[int(p[0])]=p
 syn=json.load(open('raw/ru_synodal.json',encoding='utf-8-sig')); jps=json.load(open('raw/jps1917.json'))
-BOOKS=[('Genesis','Бытие','Берешит','בְּרֵאשִׁית'),('Exodus','Исход','Шмот','שְׁמוֹת'),('Leviticus','Левит','Ваикра','וַיִּקְרָא'),('Numbers','Числа','Бемидбар','בְּמִדְבַּר'),('Deuteronomy','Второзаконие','Дварим','דְּבָרִים')]
+BOOKS=[('Genesis','Бытие','Берешит','בְּרֵאשִׁית'),('Exodus','Исход','Шмот','שְׁמוֹת'),('Leviticus','Левит','Ваикра','וַיִּקְרָא'),('Numbers','Числа','Бемидбар','בְּמִדְבַּר'),('Deuteronomy','Второзаконие','Дварим','דְּבָרִים'),
+ ('Joshua','Иисус Навин','Йеошуа','יְהוֹשֻׁעַ'),('Judges','Судьи','Шофтим','שֹׁפְטִים'),('1 Samuel','1 Царств','Шмуэль I','שְׁמוּאֵל א'),('2 Samuel','2 Царств','Шмуэль II','שְׁמוּאֵל ב'),
+ ('1 Kings','3 Царств','Млахим I','מְלָכִים א'),('2 Kings','4 Царств','Млахим II','מְלָכִים ב'),('Isaiah','Исаия','Йешаяу','יְשַׁעְיָהוּ'),('Jeremiah','Иеремия','Ирмеяу','יִרְמְיָהוּ'),
+ ('Ezekiel','Иезекииль','Йехезкель','יְחֶזְקֵאל'),('Hosea','Осия','Ошеа','הוֹשֵׁעַ'),('Joel','Иоиль','Йоэль','יוֹאֵל'),('Amos','Амос','Амос','עָמוֹס'),('Obadiah','Авдий','Овадья','עֹבַדְיָה'),
+ ('Jonah','Иона','Йона','יוֹנָה'),('Micah','Михей','Миха','מִיכָה'),('Nahum','Наум','Нахум','נַחוּם'),('Habakkuk','Аввакум','Хавакук','חֲבַקּוּק'),('Zephaniah','Софония','Цфанья','צְפַנְיָה'),
+ ('Haggai','Аггей','Хагай','חַגַּי'),('Zechariah','Захария','Зхарья','זְכַרְיָה'),('Malachi','Малахия','Малахи','מַלְאָכִי'),
+ ('Psalms','Псалмы','Теилим','תְּהִלִּים'),('Proverbs','Притчи','Мишлей','מִשְׁלֵי'),('Job','Иов','Иов','אִיּוֹב'),('Song of Songs','Песнь песней','Шир а-Ширим','שִׁיר הַשִּׁירִים'),
+ ('Ruth','Руфь','Рут','רוּת'),('Lamentations','Плач Иеремии','Эйха','אֵיכָה'),('Ecclesiastes','Екклесиаст','Коэлет','קֹהֶלֶת'),('Esther','Есфирь','Эстер','אֶסְתֵּר'),
+ ('Daniel','Даниил','Даниэль','דָּנִיֵּאל'),('Ezra','Ездра','Эзра','עֶזְרָא'),('Nehemiah','Неемия','Нехемья','נְחֶמְיָה'),('1 Chronicles','1 Паралипоменон','Диврей а-Ямим I','דִּבְרֵי הַיָּמִים א'),
+ ('2 Chronicles','2 Паралипоменон','Диврей а-Ямим II','דִּבְרֵי הַיָּמִים ב')]
+JPSN=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','I Samuel','II Samuel','I Kings','II Kings','Isaiah','Jeremiah','Ezekiel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi',
+ 'Psalms','Proverbs','Job','Song of Songs','Ruth','Lamentations','Ecclesiastes','Esther','Daniel','Ezra','Nehemiah','I Chronicles','II Chronicles']
 PAR_RU='Берешит Ноах Лех-Леха Ваера|Хаей Сара|Толдот Ваеце Ваишлах Ваешев Микец Ваигаш Ваехи Шмот Ваэра Бо Бешалах Итро Мишпатим Трума Тецаве|Ки Тиса|Ваякгель Пкудей Ваикра Цав Шмини Тазриа Мецора|Ахарей Мот|Кдошим Эмор Беар Бехукотай Бемидбар Насо Беаалотха Шлах Корах Хукат Балак Пинхас Матот Масэй Дварим Ваэтханан Экев Рээ Шофтим|Ки Теце|Ки Таво|Ницавим Ваелех Аазину|Ве-Зот а-Браха'
 par_ru=[]
 for tok in PAR_RU.split(' '):
@@ -57,19 +71,27 @@ verses=collections.OrderedDict()
 for i,w in enumerate(W):
     s=chap[(w['b'],w['hc'])]; key=f"{s}:{w['hv']}"
     v=verses.setdefault(key,{'s':s,'a':w['hv'],'b':w['b'],'hc':w['hc'],'eng':(w['b'],w['ec'],w['ev']),'w':[]})
-    yhwh=base(w['lem'])=='H3068'
+    yhwh=base(w['lem'])=='H3068'; yhwh2=base(w['lem'])=='H3069'   # H3069: the Name read as Elohim (after Adonai)
     affs=[AFFX[s_] for j,s_ in enumerate(w['strongs']) if j!=w['main'] and s_ in AFFX]
     tr=translit(w['tr'],w['main'])
     en=w['en'].replace('  ',' ')
     if yhwh:
         segs_tr=[x for x in w['tr'].split('/') if x]; pre='-'.join(tl_seg(x) for x in segs_tr[:-1]); tr=(pre+'-' if pre else '')+'adonái'
         en=en.replace('Yahweh','the LORD')
+    if yhwh2:
+        segs_tr=[x for x in w['tr'].split('/') if x]; pre='-'.join(tl_seg(x) for x in segs_tr[:-1]); tr=(pre+'-' if pre else '')+'elohím'
+        en=en.replace('Yahweh','GOD')
     if w.get('par'): v['p']=w['par']
     v['w'].append([''.join(w['segs']), tr, en, rank.get(base(w['lem']),0), ','.join(dict.fromkeys(affs)), w['segs'], [AFFX.get(x,'') for x in w['strongs']]])
 def syn_get(b,c,v):
     try: return syn[b-1]['chapters'][c-1][v-1]
     except IndexError: return ''
+SYNMAP=synmap.build(W)
+NOTE_RU='(в Синодальном переводе этот стих входит в соседний)'
 def syn_ru(b,ec,ev,hc,hv):
+    if b>5:
+        t=SYNMAP.get((b,hc,hv))
+        return synmap.text(b,*t) if t else NOTE_RU
     # Synodal versification differs from the KJV-style English refs TAHOT gives in a few places
     if b==4 and (hc,hv)==(25,19): return 'После сего поражения'
     if b==4 and (hc,hv)==(26,1): return syn_get(4,26,1).replace('После сего поражения сказал','Сказал',1)
@@ -84,7 +106,7 @@ def syn_ru(b,ec,ev,hc,hv):
 def jps_en(b,c,a):
     if b==4 and (c,a)==(25,19): return 'And it came to pass after the plague,'
     if b==4 and (c,a)==(26,1): return jps['Numbers.26'][0].replace('And it came to pass after the plague, that the','The',1)
-    ch=jps.get(f"{BOOKS[b-1][0]}.{c}",[])
+    ch=jps.get(f"{JPSN[b-1]}.{c}",[])
     # Decalogue: JPS joins 4 short commandments into one verse (Ex 20:13 / Deut 5:17); TAHOT keeps them apart
     for (bb,cc,first) in ((2,20,13),(5,5,17)):
         if b==bb and c==cc and a>=first:
@@ -118,20 +140,23 @@ books=[{'b':i+1,'en':x[0],'ru':x[1],'tr':x[2],'he':x[3],'chapters':[c['s'] for c
 json.dump({'books':books,'chapters':chapters,'parashot':plist},open(OUT+'books.json','w'),ensure_ascii=False,separators=(',',':'))
 # lemmas
 POS=lambda g: 'Np' if g.startswith('Np') else g[:1]
-posof=collections.defaultdict(collections.Counter)
+posof=collections.defaultdict(collections.Counter); posT=collections.defaultdict(collections.Counter)
 for w in W:
     if w['main'] is None: continue
     g=w['gram'].split('/')[w['main']] if len(w['gram'].split('/'))>w['main'] else ''
     if g.startswith('H'): g=g[1:]
     posof[base(w['lem'])][POS(g)]+=1
+    if w['b']<=5: posT[base(w['lem'])][POS(g)]+=1
+tcount=collections.Counter(base(w['lem']) for w in W)
 lemmas=[]; counts=[]
 examples={}
 def vkey(k): b,c,v=map(int,k.split(':')); return f"{chap[(b,c)]}:{v}"
 for x in L:
     r=x['rank']; g=G[r]; he=g[3] if len(g)>3 and g[3] else x['heb']
     exk=[vkey(k) for k in x['examples']]
-    lemmas.append({'id':r,'ar':he,'pos':posof[x['key']].most_common(1)[0][0],'count':x['count'],'ru':g[1],'en':g[2],'forms':[f for f in x['forms'] if f!=he][:3],'ex':exk})
-    counts.append(x['count'])
+    if r>600: he=he.split(',')[0].strip().rstrip('־')
+    lemmas.append({'id':r,'ar':he,'pos':(posT if r<=600 else posof)[x['key']].most_common(1)[0][0],'count':tcount[x['key']],'ru':g[1],'en':g[2],'forms':[f for f in x['forms'] if f!=he][:3],'ex':exk})
+    counts.append(tcount[x['key']])
     for k in exk: examples[k]=pack(verses[k])
 # affixes ("keys")
 AF=[('ve','pre','וְ','и','and'),('vay','pre','וַ','и (в повествовании: «и сказал»)','and (narrative: “and he said”)'),('ha','pre','הַ','определённый артикль («этот»)','the'),('be','pre','בְּ','в, с помощью','in, with'),('le','pre','לְ','к, для','to, for'),
